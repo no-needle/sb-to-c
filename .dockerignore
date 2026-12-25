@@ -1,0 +1,14 @@
+.buildenv
+.buildenv/**
+.ruff_cache
+__pycache__
+**/__pycache__
+*.pyc
+build
+dist
+converted
+analysis
+tools
+skills
+.analysis-deps
+license_server/downloads

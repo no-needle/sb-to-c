@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>影刀迁移助手</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fc;color:#192740;font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;--blue:#2764f6;--line:#e4eaf3;--muted:#728098}
+button,input,select{font:inherit;color:inherit}button,select,input[type=checkbox]{cursor:pointer}button,.row,.center,nav,header,.line{display:flex;align-items:center;gap:9px}button,.center{justify-content:center}button{border:0;background:transparent;padding:0}button:hover,button.active,.blue{color:var(--blue)}button:disabled{cursor:default;opacity:.45}svg{flex:none}header{background:white;border-bottom:1px solid var(--line)}nav,main{width:min(1340px,93%);margin:auto}nav{height:70px;gap:32px}strong{font-size:19px;letter-spacing:.3px;margin-right:18px}nav button{height:100%;font-weight:500;color:#586781}nav .active{box-shadow:inset 0 -3px var(--blue);font-weight:600}.right{margin-left:auto}.online{color:#536882;font-size:13px}.online:before{content:"";background:#11b981;border:3px solid #d9f8ed;border-radius:50%;width:7px;height:7px}h1,h2,p{margin:0}h1{font-size:28px;letter-spacing:1px}p,small,.muted{color:var(--muted)}p{margin-top:6px}small{font-size:12px;display:block;margin-top:3px}#hero{position:relative;overflow:hidden;margin:24px 0 20px;background:linear-gradient(105deg,#e6efff,#eff6ff 52%,#dfedff);border:1px solid #d9e7ff;border-radius:16px;padding:28px 32px}#hero>svg{position:absolute;height:100%;right:2%;top:0}#hero p{color:#597092}#grid{display:grid;grid-template-columns:minmax(0,1fr) 354px;gap:20px;align-items:start;padding-bottom:30px}section,dialog{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 4px 14px #1c407006}section{overflow:hidden}h2{font-size:17px}h2 svg{color:var(--blue)}#count{font-size:12px;background:#edf3ff;color:var(--blue);padding:1px 8px;border-radius:8px}.head{padding:20px 22px}.border{border-bottom:1px solid var(--line)}.outline,input[type=text],select,.field{border:1px solid #dce3ef;border-radius:8px;background:white;padding:0 12px;height:38px;min-width:0}.outline:hover,.field:focus-within,select:hover{border-color:#8caeff}.filters{padding:0 22px 18px;gap:12px}.field{flex:1;color:#8996ad}.field input{border:0;outline:none;width:100%;min-width:0;color:#172741}input::placeholder{color:#99a5b8}select{max-width:34%;outline-color:var(--blue)}.square{width:38px;padding:0;flex:none}
+.line{display:grid;grid-template-columns:18px minmax(0,1fr) 9% 10% 19% 38px;gap:10px;padding:12px 22px;border-bottom:1px solid #edf0f6;text-align:center;font-size:13px}.line>div:nth-child(2){text-align:left}.labels{background:#f7f9fd;color:#66758e;padding-block:11px}.app{cursor:pointer;height:67px}.app:hover{background:#f8fbff}.app.selected{background:#f0f6ff;box-shadow:inset 3px 0 var(--blue)}.radio{width:16px;height:16px;border-radius:50%;border:1px solid #c9d3e3;background:white}.selected .radio{border:5px solid var(--blue)}.tile{border-radius:10px;width:36px;height:36px;flex:none}.name{font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sub{color:#8996ab;font-size:12px;letter-spacing:.2px}.date{color:#66758e}.pager{padding:15px 22px;color:#708099;font-size:13px}.pager button{width:30px;height:30px;border:1px solid var(--line);border-radius:6px}.pager .active{background:#edf4ff;border-color:#9fbdff}
+.pad{padding:21px 22px}.caption{font-weight:600;margin-bottom:10px}.box{border:1px dashed #bdcff5;background:#f6f9ff;border-radius:9px;min-height:63px;padding:11px 13px;color:#637ba6}.box.chosen{border-style:solid;color:#20304a}.box select{max-width:100%;width:100%;padding:0;border:none;background:transparent;height:34px;color:inherit}.connector{height:39px;padding-left:16px;color:#86a6eb}.setting{margin:17px 0;justify-content:space-between}.switch{appearance:none;width:36px;height:21px;flex:none;border-radius:20px;background:#ccd5e3;padding:3px;margin:0}.switch:checked{background:var(--blue)}.switch:before{content:"";display:block;width:15px;height:15px;border-radius:50%;background:white;transition:.2s}.switch:checked:before{transform:translateX(15px)}.primary{color:white!important;background:var(--blue);height:44px;padding:0 20px;font-size:15px;border-radius:9px;font-weight:600}.primary:hover{background:#174fe0}#start{width:100%;margin-top:24px}.safe{font-size:12px;color:#8190a8;margin-top:14px}.empty{padding:65px 18px;text-align:center;color:#8593aa}dialog{width:min(560px,94%);color:inherit;padding:24px}dialog::backdrop{background:#10214555}#content{margin:20px 0;overflow-wrap:anywhere;white-space:pre-wrap;max-height:60vh;overflow:auto;color:#50617a}#content input:is([type=text],[type=password]){width:100%}[hidden]{display:none!important}
+@media(max-width:1100px){#grid{grid-template-columns:minmax(0,1fr) 316px;gap:14px}.line{grid-template-columns:18px minmax(0,1fr) 10% 11% 34px;padding-inline:15px}.date{display:none}#hero>svg{right:-8%}}
+@media(max-width:860px){#grid{display:block}aside{margin-top:16px}#hero>svg,.online{display:none}nav{gap:15px}strong{margin-right:auto;font-size:16px}#hero{padding:20px}.head,.pad{padding:16px}.filters{padding-inline:14px}nav button{font-size:13px}}
+@media(max-width:580px){nav button svg,.tile,nav button:last-child span,.line>:nth-child(4){display:none}.line{grid-template-columns:16px minmax(0,1fr) 42px 30px}nav button:last-child svg{display:block}nav{gap:10px}.filters{gap:6px}.outline,.field,select{padding-inline:7px;font-size:13px}.pager{gap:5px;padding:12px}.pager button{width:25px}h1{font-size:23px}}
+
+.recipient{padding:12px;background:#f6f9ff;border:1px solid #dce7fb;border-radius:10px;margin:10px 0}
+.recipient select,.recipient input[type=text]{width:100%;max-width:100%;height:36px;margin-top:8px;font-size:13px}
+.recipient small{overflow-wrap:anywhere}
+.recipient button{font-size:12px}
+#more{width:100%;border-style:dashed;border-color:#abc4fc;color:var(--blue)}
+#batchResults details{border-top:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600}
+
+#content .book{white-space:normal}
+#modal:has(.directory-book){width:min(624px,94vw);max-height:94dvh;box-shadow:0 20px 65px #112b5033}
+#modal:has(.directory-book) #content{margin:18px 0 20px;max-height:none;overflow:visible}
+#modal:has(.directory-book) #title{font-size:18px}
+#modal:has(.directory-book) #close{height:28px;width:28px;color:#667792;border-radius:7px}
+#modal:has(.directory-book) #close:hover{background:#eef3fc}
+#modal:has(.directory-book) :is(#ok,#cancel){height:40px;padding-inline:20px;font-size:14px}
+.book .tools{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;margin-bottom:16px}
+.book .tools button{white-space:nowrap;gap:6px}
+.book .tools .field{min-width:0}
+#content #filterUsers{padding:0;border:0;height:34px;color:#192740;font-size:14px}
+.book #create{background:#eff5ff;border-color:#d5e4ff}
+.book #create:hover{background:#e3edff;border-color:#abc7ff}
+.people-panel{border:1px solid #dfe7f3;border-radius:11px;overflow:hidden}
+#selection{padding:10px 14px;gap:12px;background:#f6f8fc;border-bottom:1px solid var(--line);font-size:13px}
+#selection label{cursor:pointer}
+#selectedCount{font-weight:600;font-variant-numeric:tabular-nums}
+#directory{max-height:clamp(110px,calc(94dvh - 290px),352px);overflow-y:auto;overscroll-behavior:contain}
+.book .person{padding:0 14px;gap:8px;min-height:62px}
+.book .person+.person{border-top:1px solid #eaf0f8}
+.book .person:hover{background:#f8faff}
+.book .person:has(input:checked){background:#edf4ff}
+.person label{flex:1;min-width:0;cursor:pointer;gap:12px;align-self:stretch;padding:11px 0}
+.person label:has(input:disabled){cursor:default}
+.book input:is([type=checkbox],[type=radio]){margin:0;width:17px;height:17px;flex:0 0 17px;accent-color:var(--blue)}
+.book .who{min-width:0;flex:1;color:#1d304f;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+.book .who small{margin-top:2px;font-size:13px;font-weight:400;color:#63748f}
+.person button{flex:none;font-size:13px;padding:7px 5px;white-space:nowrap}
+.person button:hover{text-decoration:underline}
+.person button.muted:hover{color:#c53941}
+.person .avatar{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e8f0ff;color:#326be7;flex:none}
+.person:nth-child(3n+2) .avatar{background:#e1f6f1;color:#078a78}
+.person:nth-child(3n) .avatar{background:#f1eaff;color:#8154cc}
+.directory-book .empty{padding:36px 12px}
+.directory-book>small{margin:12px 0 0;line-height:1.6}
+@media(max-width:560px){
+ #modal:has(.directory-book){padding:16px}
+ .book .tools{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+ .book .tools .field{grid-column:1/-1}
+ .book .person,#selection{padding-inline:10px;gap:6px}
+ .person label{gap:9px}
+ .person .avatar{display:none}
+ .person button{padding-inline:3px}
+ #directory{max-height:clamp(110px,calc(94dvh - 320px),340px)}
+}
+.recipient .who{overflow-wrap:anywhere;flex:1;min-width:0}
+.recipient button{flex:none}
+#newPassword{border:1px solid #dce3ef;border-radius:8px;padding:0 12px;height:38px;font:inherit}#newNote,#newUser,#newPassword{margin:6px 0 12px}
+#cloudHint{color:#845712;background:#fff7e8;padding:12px;border-radius:9px}
+#recipients{max-height:320px;overflow:auto}
+@media(max-width:620px){nav{flex-wrap:wrap;height:auto;padding:8px 0}nav strong{width:100%}nav button{height:34px}}
+
+.review{white-space:normal;line-height:1.6}
+.review .planName{border:1px solid #dae7fc;background:#f3f7ff;border-radius:10px;padding:12px 14px;color:#204a9a;font-weight:600}
+.review .planName small{margin:0 0 4px;font-weight:400}
+.review h3{font-size:14px;color:#273b56;margin:16px 0 6px}
+.review details,.review .entry{padding:7px 0;border-bottom:1px solid #edf1f7}
+.review summary{font-weight:400;cursor:pointer}
+.review ul{margin:6px 0;padding-left:22px;font-size:13px}
+.review .warning{padding:10px 12px;border-radius:9px;background:#fff6e2;color:#865911;margin-top:14px}
+.review .error{color:#b23636}
+.review .pass{color:#127854}
+</style>
+<header><nav><strong class="row"><svg width="35" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#2564fa"/><path fill="white" d="M6 10H20L17 6H22L30 14H11ZM30 26H16L19 30H14L6 22H25Z"/><path fill="#a1d9ff" d="M7 16H29L25 20H11Z"/></svg>影刀迁移助手</strong>
+<button id="home" class="active"><i data-i="transfer"></i>应用迁移</button><button id="manage"><i data-i="people"></i>账号管理</button><button id="records"><i data-i="history"></i>迁移记录</button><div class="row right online">本地服务已连接</div><button id="help"><i data-i="help"></i><span>使用帮助</span></button></nav></header>
+<main><div id="hero"><h1>应用迁移</h1><p>选择企业账号的应用，检查迁移到个人账号所需的依赖和权限。</p>
+<svg viewBox="0 0 510 135" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern id="net" width="74" height="36" patternUnits="userSpaceOnUse"><path d="M0 18L37 0 74 18 37 36Z" fill="none" stroke="#bfd8ff" stroke-width=".7"/></pattern>
+<linearGradient id="face" x2="1" y2=".5"><stop stop-color="#aacfff"/><stop offset=".5" stop-color="#77aaff"/><stop offset=".51" stop-color="#468aff"/><stop offset="1" stop-color="#2265f9"/></linearGradient>
+<linearGradient id="lid" x2=".9" y2=".7"><stop stop-color="#bfeaff"/><stop offset="1" stop-color="#4387ff"/></linearGradient>
+<g id="block"><path d="M-57 0v13q0 4 6 7l45 22q6 3 12 0l45-22q6-3 6-7V0Z" fill="url(#face)"/><path d="M-52 -5L-6 -28Q0 -31 6 -28L52 -5Q62 0 52 5L6 28Q0 31 -6 28L-52 5Q-62 0 -52 -5" fill="url(#lid)" stroke="white" stroke-width="1.6"/><circle cx="39" cy="18" r="2" fill="#afffff"/></g>
+<g id="stack"><ellipse rx="72" ry="32" cy="35" fill="#639dff" opacity=".12"/><use href="#block" y="27" opacity=".45"/><use href="#block" y="10" opacity=".76"/><use href="#block" y="-8"/><path transform="matrix(1 .5 -1 .5 0 -8)" fill="white" d="M-16 -16H-2V-2H-16ZM2 -16H16V-2H2ZM-16 2H-2V16H-16ZM2 2H16V16H2Z"/></g>
+</defs>
+<path fill="url(#net)" opacity=".65" d="M0 0H510V135H0Z"/>
+<path d="M23 92L101 54M395 70L475 110M394 52L476 12" stroke="#a6ccff" stroke-width="2" fill="none"/><g fill="#78adff"><circle cx="23" cy="92" r="4"/><circle cx="475" cy="110" r="4"/><circle cx="476" cy="12" r="4"/></g>
+<use href="#stack" x="130" y="51"/><use href="#stack" x="365" y="51"/>
+<path d="M197 63H294" stroke="#639bff" stroke-width="3" stroke-dasharray="5 5"/><circle cx="247" cy="63" r="21" fill="#3274ff" stroke="white" stroke-width="3"/><path d="M236 63H257M249 55L257 63 249 71" stroke="white" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+</svg></div>
+<div id="grid"><section><div class="row head"><h2 class="row"><i data-i="apps"></i>本地应用</h2><span id="count">0</span><button class="right outline" id="add"><i data-i="folder"></i>添加目录</button></div>
+<div class="row filters"><div class="row field"><i data-i="search"></i><input id="query" placeholder="搜索应用名称或 UUID"></div><select id="account" aria-label="筛选账号"></select><button id="refresh" title="重新扫描" class="outline square"><i data-i="refresh"></i></button></div>
+<div class="line labels"><div></div><div>应用名称</div><div>流程数</div><div>扩展数</div><div class="date">修改时间</div><div>操作</div></div>
+<div id="list"></div><div class="row pager" id="pager"></div></section>
+<aside><section><h2 class="row head border"><i data-i="settings"></i>迁移配置</h2>
+<div class="pad border"><div class="caption">源应用</div><div class="row box" id="source"></div>
+<div class="row connector"><i data-i="down"></i></div>
+<div class="row caption">目标账号<span id="total" class="blue"></span></div>
+<div id="recipients"></div>
+<button class="outline" id="more"><i data-i="people"></i>选择目标账号</button>
+<small style="margin-top:10px">请选择个人账号。目标是创建独立副本，保留企业原应用。</small></div>
+<div class="pad"><div class="row caption"><i data-i="cloud"></i>服务器迁移</div>
+<div id="cloudHint">正在检查服务状态…</div>
+<button class="primary" id="start"><i data-i="shield"></i>迁移前检查</button>
+<div class="safe center" id="safeNote">检查不会上传文件或修改源应用</div></div></section></aside></div>
+<section id="historyPanel" hidden><h2 class="head border">迁移记录</h2><div id="log"></div></section></main>
+<dialog id="modal" aria-labelledby="title"><div class="row"><h2 id="title"></h2><button class="right" id="close" aria-label="关闭">✕</button></div><div id="content"></div><div class="row"><button id="cancel" class="outline right">取消</button><button id="ok" class="primary">确定</button></div></dialog>
+<script>
+const $=id=>document.getElementById(id), paths={person:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2',people:'M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M12 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M16 4a4 4 0 0 1 0 7M17 14q5 1 5 7',cloud:'M7 18H6a5 5 0 0 1 0-10 7 7 0 0 1 13 2 4 4 0 0 1 0 8h-2M12 21V10m-4 4 4-4 4 4',
+transfer:'M3 7h17l-4-4M21 17H4l4 4',history:'M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v6l4 2',
+help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 0-1 2M12 17h.01',
+apps:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+folder:'M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2zM9 13h6M12 10v6',
+search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5',
+refresh:'M21 4v6h-6M3 20v-6h6M4 9a9 9 0 0 1 17 1M20 15a9 9 0 0 1-17-1',
+settings:'M3 6h4m4 0h10M3 18h10m4 0h4M7 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0M13 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0M3 12h12m4 0h2M15 12a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+down:'M12 1v21m-6-6 6 6 6-6',rocket:'M8 15C10 7 16 3 22 2c0 7-5 13-13 15ZM9 10H5L2 14l6 1m6 0v4l-4 3-1-5M6 18l-3 3M16 8h.1',
+shield:'M12 2l9 4v6q0 6-9 10-9-4-9-10V6zM8 12l3 3 5-6',
+flow:'M4 3h6v6H4zM14 15h6v6h-6zM7 9v9h7M10 6h7v9',
+doc:'M5 2h10l4 4v16H5zM14 2v6h5M9 12h6M9 16h4',
+chart:'M3 3v18h18M8 16v-5m5 5V5m5 11V9',cube:'M12 2l10 5v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10',
+bag:'M4 7h16l1 14H3zM8 10V6a4 4 0 0 1 8 0v4',left:'M15 6l-6 6 6 6',right:'M9 6l6 6-6 6'}
+const icon=(k,s=17)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
+document.querySelectorAll('[data-i]').forEach(e=>e.outerHTML=icon(e.dataset.i,e.closest('h2')?20:17))
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const modal=$('modal'),query=$('query'),account=$('account')
+let items=[],historyRows=[],src='',page=1,busy=false
+async function api(action,data={}){
+ const r=await fetch('/'+action,{method:'POST',headers:{'X-Session':'__TOKEN__'},body:JSON.stringify(data)})
+ if(!r.ok)throw Error('服务连接已失效，请刷新页面')
+ const result=await r.json()
+ if(result.error)throw Error(result.error)
+ return result
+}
+function show(title,body,action,run){
+ $('cancel').onclick=()=>modal.close();$('title').textContent=title;$('content').innerHTML=body;$('cancel').hidden=!run
+ $('ok').textContent=action||'知道了';$('ok').style.marginLeft=run?'':'auto'
+ $('ok').onclick=async()=>{
+ if(!run)return modal.close()
+ busy=true;$('ok').disabled=$('close').disabled=$('cancel').disabled=true
+ $('ok').textContent='处理中…'
+ try{await run()}catch(e){fail(e)}finally{busy=false;$('ok').disabled=$('close').disabled=$('cancel').disabled=false}
+ }
+ modal.showModal()
+}
+modal.onclose=()=>{if(!modal.open)$('content').replaceChildren()}
+modal.oncancel=e=>{if(busy)e.preventDefault()}
+$('close').onclick=$('cancel').onclick=()=>modal.close()
+function fail(e){show('操作未完成',esc(e.message))}
+function label(a){
+ const n=items.indexOf(a)%5,c=['#3678ff','#11af89','#8664f7','#f49530','#328adf'][n]
+ return '<div class="row" style="min-width:0"><span class="center tile" style="background:'+c+'16;color:'+c+'">'+icon(['flow','chart','cube','bag','doc'][n],21)+'</span><div style="min-width:0"><div class="name" title="'+esc(a.key)+'">'+esc(a.name)+'</div><div class="sub">'+esc(a.uuid.slice(0,8))+'… '+a.flag+'</div></div></div>'
+}
+const find=k=>items.find(a=>a.key===k)
+
+let credentialStore=false, recipients=[],book=new Map(),cloudReady=false,serverMode=false
+const names=()=>[...book.keys()]
+const titleFor=id=>book.get(id)?esc(book.get(id))+'<small>'+esc(id)+'</small>':esc(id)
+function config(){
+ const a=find(src)
+ $('source').innerHTML=a?label(a):icon('apps')+'请从应用列表选择源应用'
+ $('source').classList.toggle('chosen',!!a)
+ const n=recipients.length
+ $('total').textContent=n?'已选 '+n+' 个':''
+ $('more').innerHTML=icon('people')+(n?'调整接收人':'选择目标账号')
+ $('cloudHint').textContent=cloudReady?(serverMode?'已连接迁移中枢。提交后由服务器校验、重签并完成云端迁移。':'已连接影刀云端。提交前核对目标为个人账号，再上传流程包和清单。'):(serverMode?'迁移服务未启用，暂时只能检查本地归档。':'云端写入未启用，暂时只能试打包。')
+ $('safeNote').textContent=serverMode?'检查只在本地生成归档并登记计划，不上传应用文件。':'检查不会上传文件或修改源应用'
+ $('recipients').replaceChildren()
+ for(const r of recipients){
+  const card=document.createElement('div')
+  card.className='recipient'
+  card.innerHTML='<div class="row"><div class="who">'+titleFor(r.user)+'</div><button class="muted">移除</button></div>'
+  card.querySelector('button').onclick=()=>{recipients=recipients.filter(x=>x!==r);config()}
+  if(!serverMode){
+   const buttons=document.createElement('div')
+   buttons.className='row'
+   buttons.style.marginTop='8px'
+   buttons.innerHTML='<button class="blue">登录影刀</button><button class="blue">核对当前账号</button>'
+   buttons.firstChild.onclick=()=>sessionAction(r.user,true)
+   buttons.lastChild.onclick=()=>sessionAction(r.user,false)
+   card.append(buttons)
+  }
+  $('recipients').append(card)
+ }
+}
+$('manage').onclick=()=>openBook(false)
+$('more').onclick=()=>openBook(true)
+function sessionAction(user,login){
+ if(serverMode)return
+ const prompt=login?'将调用影刀官方客户端登录此账号。仅支持客户端已记住的账号，可能打开影刀窗口，不会退出当前账号。':'仅核对客户端当前登录的账号，不会切换账号。'
+ show(login?'登录目标账号':'核对当前账号',esc(user)+'\n\n'+prompt+'\n\n本次操作不会提交应用。',login?'确认登录':'核对',async()=>{
+  $('content').textContent='正在等待影刀客户端确认身份…'
+  const result=await api(login?'login-remembered':'check-session',{user,confirmed:true})
+  if(result.verified!==true||result.user!==user)throw Error('登录身份未确认')
+  show('当前账号已核对',esc(user)+'\n\n本次查询的影刀登录身份与接收人一致。尚未上传应用。')
+ })
+}
+function openBook(pick,selected=new Set(recipients.map(r=>r.user))){
+ function finish(){
+  if(pick)recipients=[...selected].map(user=>recipients.find(r=>r.user===user)||{user})
+  modal.close();config()
+ }
+ show(pick?'选择目标账号':'账号管理',`<div class="book directory-book">
+  <div class="tools">
+   <label class="row field">${icon('search')}<input type="text" id="filterUsers" aria-label="搜索账号或备注" placeholder="搜索账号或备注" autocomplete="off"></label>
+   <button class="outline" id="readClient">${icon('people')}从影刀选择</button>
+   <button id="create" class="outline blue">＋ 添加接收人</button>
+  </div>
+  <div class="people-panel">
+   <div class="row" id="selection"><input id="checkAll" type="checkbox"><label for="checkAll">全选当前结果</label><span class="right blue" aria-live="polite" id="selectedCount"></span></div>
+   <div id="directory"></div>
+  </div>
+  <small>${pick?'点击账号即可多选，搜索时保留已选账号。':'可从影刀客户端添加已记住的账号，或手动添加接收人。'}</small>
+ </div>`,pick?'确认选择':'完成',finish)
+ $('selection').hidden=!pick
+ if(serverMode){
+  $('readClient').hidden=true
+  const hint=document.querySelector('#content .directory-book>small')
+  if(hint)hint.textContent=pick?'接收人账号和影刀密码由你添加，密码保存在服务器；请在迁移中枢授权下勾选账号。':'添加、编辑接收人并设置影刀密码；账号随当前密钥使用，密码只保存在服务器。'
+ }
+ function edit(user='',existing=false){
+  const back=()=>openBook(pick,selected)
+  if(!credentialStore)return show('请使用新版服务','请重新运行 run_web.bat，在新打开的页面添加接收人。')
+  const action=existing?'保存':'添加'
+  show(existing?'编辑接收人':'添加接收人',`<div class="book">
+    <label for="newUser">影刀账号 <span class="blue">*</span></label>
+    <input id="newUser" type="text" maxlength="128" required autocomplete="off" placeholder="账号 ID、手机号或邮箱">
+    <label for="newPassword">影刀密码 ${existing?'':'<span class="blue">*</span>'}</label>
+    <input id="newPassword" type="password" autocomplete="new-password" maxlength="1280" ${existing?'':'required'} placeholder="${existing?'留空不修改密码':'请输入影刀密码'}">
+    <label for="newNote">用户备注（可选）</label>
+    <input id="newNote" type="text" maxlength="80" placeholder="如运营组">
+    <small>${serverMode?'此处输入的密码会发送并只保存在服务器的 Windows 凭据管理器，不会保存在本机；本机影刀客户端会话不参与迁移。':'此处输入的密码仅保存在 Windows 凭据管理器。网页登录使用影刀客户端记住的账号，不读取这里的密码。'}</small>
+    <small id="problem" role="alert" style="color:#bb4422"></small></div>`,action,async()=>{
+    const id=$('newUser').value.trim()
+    const password=$('newPassword').value
+    if(!id||(!existing&&!password.trim())){
+     $('problem').textContent=!id?'请输入影刀账号':'请输入影刀密码'
+     $(id?'newPassword':'newUser').focus()
+     $('ok').textContent=action
+     return
+    }
+    $('newPassword').value=''
+    try{
+     book=new Map(Object.entries(await api('recipient',{op:existing?'edit':'add',user:id,password,note:$('newNote').value})))
+     if(pick)selected.add(id)
+     config();back()
+    }catch(e){$('problem').textContent=e.message;$('ok').textContent=action}
+  })
+  $('newUser').value=user;$('newUser').disabled=!!user
+  $('newNote').value=book.get(user)||''
+  $(existing?'newNote':user?'newPassword':'newUser').focus()
+  $('cancel').onclick=back
+ }
+ $('cancel').onclick=()=>modal.close()
+ $('create').onclick=()=>edit()
+ $('readClient').onclick=async()=>{
+  if(serverMode)return
+  const button=$('readClient')
+  button.disabled=true
+  try{
+   const result=await api('remembered')
+   if(!modal.open||!button.isConnected)return
+   const rows=result.users.filter(id=>!book.has(id))
+   const back=()=>openBook(pick,selected)
+   if(!rows.length){
+    show('影刀客户端账号','暂无可添加的已记住账号。','返回',back)
+    return
+   }
+   const options=rows.map((id,i)=>'<label class="row person"><input type="radio" name="remembered" value="'+i+'" '+(i===0?'checked':'')+'>'+esc(id)+'</label>').join('')
+   show('从影刀选择接收人','<div class="book">仅添加账号名称，不读取或复制客户端密码。'+options+'</div>','添加',async()=>{
+    const user=rows[Number($('content').querySelector('input:checked').value)]
+    book=new Map(Object.entries(await api('recipient',{op:'add',user,note:'',remembered:true})))
+    if(pick)selected.add(user)
+    config();back()
+   })
+   $('cancel').onclick=back
+  }catch(e){if(button.isConnected&&modal.open)fail(e)}
+  finally{button.disabled=false}
+ }
+ function render(){
+  const q=$('filterUsers').value.trim().toLowerCase()
+  const ids=names().filter(id=>(id+' '+(book.get(id)||'')).toLowerCase().includes(q))
+  const root=$('directory');root.replaceChildren()
+  function updateCount(){
+   $('selectedCount').textContent='已选 '+selected.size+' 个'
+  const all=$('checkAll'),num=ids.filter(id=>selected.has(id)).length
+  all.checked=ids.length>0&&num===ids.length;all.indeterminate=num>0&&num<ids.length
+   all.disabled=!ids.length
+  }
+  updateCount()
+  $('checkAll').onchange=e=>{
+   for(const id of ids)e.target.checked?selected.add(id):selected.delete(id)
+   root.querySelectorAll('input').forEach(box=>box.checked=e.target.checked)
+   updateCount()
+  }
+  for(const id of ids){
+   const saved=book.has(id)
+   const row=document.createElement('div')
+   row.className='row person'
+   const actions='<button class="blue">'+(saved?'编辑':'添加接收人')+'</button><button class="muted">删除</button>'
+   row.innerHTML='<label class="row"><input type="checkbox"><span class="avatar" aria-hidden="true">'+icon('person',18)+'</span><span class="who">'+titleFor(id)+'</span></label>'+actions
+   const check=row.querySelector('input')
+   check.hidden=!pick;check.checked=selected.has(id);check.disabled=!pick
+   check.onchange=()=>{check.checked?selected.add(id):selected.delete(id);updateCount()}
+   row.querySelector('button').onclick=()=>edit(id,saved)
+   row.lastChild.hidden=!saved
+   row.lastChild.onclick=()=>{
+    const msg=serverMode?'将从当前密钥移除该接收人；若其他密钥没有使用该账号，服务器密码也会删除。不删除影刀应用。':'一并清除保存的账号、密码和备注，不删除影刀应用。'
+    show('删除已保存账号',esc(id)+'\n'+msg,'删除',async()=>{
+     book=new Map(Object.entries(await api('recipient',{op:'delete',user:id})))
+     selected.delete(id);recipients=recipients.filter(r=>r.user!==id);config();openBook(pick,selected)
+    })
+    $('cancel').onclick=()=>openBook(pick,selected)
+   }
+   root.append(row)
+  }
+  if(!ids.length)root.innerHTML='<div class="empty">'+(q?'没有匹配的账号，请尝试其他关键词':(serverMode?'暂无接收人，请添加接收人并设置服务器端影刀密码':'暂无接收人，请从影刀选择或添加接收人'))+'</div>'
+ }
+ $('filterUsers').oninput=render;render();if(matchMedia('(min-width:561px)').matches)$('filterUsers').focus()
+}
+function draw(){
+ const rows=items.filter(a=>(!account.value||account.value===a.account)&&(a.name+' '+a.uuid).toLowerCase().includes(query.value.trim().toLowerCase()))
+ const pages=Math.ceil(rows.length/7)||1;page=Math.min(page,pages)
+ $('count').textContent=items.length
+ $('list').innerHTML=rows.slice((page-1)*7,page*7).map(a=>'<div tabindex="0" class="line app '+(src===a.key?'selected':'')+'" data-index="'+items.indexOf(a)+'"><div class="radio"></div>'+label(a)+'<div>'+a.flows+'</div><div>'+a.extensions+'</div><div class="date">'+a.modified+'</div><button class="blue">详情</button></div>').join('')||'<div class="empty">'+(items.length?'没有匹配的应用，请调整筛选条件':'未发现应用，请先同步到本机或添加应用目录')+'</div>'
+ $('pager').innerHTML='<span style="margin-right:auto">共 '+rows.length+' 个应用</span>'
+ const first=Math.max(1,Math.min(page-2,pages-4))
+ for(const n of ['left',...Array.from({length:Math.min(5,pages)},(_,i)=>first+i),'right']){
+ const b=document.createElement('button');b.innerHTML=typeof n==='string'?icon(n):n
+ b.className=n===page?'active':'';b.disabled=n==='left'&&page===1||n==='right'&&page===pages
+ b.onclick=()=>{page=n==='left'?page-1:n==='right'?page+1:n;draw()};$('pager').append(b)
+ }
+}
+$('list').onkeydown=e=>{if(e.key==='Enter'&&e.target.matches('.app'))e.target.click()}
+$('list').onclick=async e=>{
+ const row=e.target.closest('.app');if(!row)return
+ const a=items[row.dataset.index]
+ if(e.target.closest('button')){try{show('应用详情',esc(await api('detail',{key:a.key})))}catch(e){fail(e)}return}
+ if(a.flag)return show('无法选择','请使用未加密的开发版应用。')
+ src=a.key;config();draw()
+}
+function reset(){query.value=account.value='';page=1;draw();config()}
+query.oninput=account.onchange=()=>{page=1;draw()}
+function populate(data){
+ if(typeof data.mode==='string')serverMode=data.mode==='server'
+ if(data.accounts)credentialStore=!!data.credentialStore
+ if(data.accounts){
+  cloudReady=data.cloudReady===true
+  book=new Map(Object.entries(data.accounts))
+  recipients=recipients.filter(r=>book.has(r.user))
+ }
+ items=data.items
+ if(!find(src))src=''
+ const old=account.value
+ account.replaceChildren(new Option('全部账号',''),...Array.from(new Set(items.map(a=>a.account)),u=>new Option(u,u)))
+ if(items.some(a=>a.account===old))account.value=old
+ draw();config()
+}
+async function scan(){
+ $('refresh').disabled=true
+ try{const data=await api('scan');historyRows=data.history;populate(data)}
+ finally{$('refresh').disabled=false}
+}
+$('refresh').onclick=()=>scan().catch(fail)
+$('add').onclick=()=>show('添加本地应用目录','粘贴影刀应用文件夹的完整路径，目录中应包含 xbot_robot。\n\n<input id="path" type="text" placeholder="D:\\应用目录\\应用 UUID">','添加',async()=>{
+ const data=await api('add',{path:$('path').value});populate(data);reset()
+ page=Math.floor(items.findIndex(a=>a.key===data.key)/7)+1;draw();modal.close()
+})
+window.onbeforeunload=e=>{if(busy){e.preventDefault();e.returnValue=''}}
+function review(check){
+ const b=check.payload,d=check.dependencies
+ const groups=[['元素库依赖',d.selectors],['扩展及传递依赖',d.extensions],['Python 依赖',d.pip],['魔法指令',d.magic],['iPaaS 连接器',d.ipaas]]
+ const list=values=>'<ul>'+values.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul>'
+ const section=groups.map(([title,values])=>values.length?'<details><summary>'+title+' · '+values.length+' 项</summary>'+list(values)+'</details>':'').join('')
+ const people=check.targets.map(t=>'<div class="entry">'+titleFor(t.user)+'<small>拟用副本 UUID · '+esc(t.appId)+'</small><small>'+esc(t.status||'源文件检查未通过')+'</small></div>').join('')
+ return '<div class="review"><div class="planName"><small>个人账号副本名称预览</small>'+esc(check.destination)+'</div>'+
+ '<h3>源应用</h3>'+esc(check.name)+' · '+check.flows+' 个流程 · '+check.extensions+' 个扩展'+
+ (d.signed?'<small>'+(serverMode?'检测到签名文件；提交后由服务器上的影刀运行时为临时副本重签。':'检测到签名文件；提交时会用本机影刀官方运行时为临时副本重签。')+'</small>':'')+
+ (check.warnings.length?'<div class="warning"><strong style="font-size:14px">个人版兼容性提醒</strong>'+list(check.warnings)+'</div>':'')+
+ (section?'<h3>依赖明细</h3>'+section+'<small>清单中的依赖仍需在目标账号核对可用性。</small>':'')+
+ (people?'<h3>接收人 · '+check.targets.length+' 个账号，提交时核实个人版身份</h3>'+people:'<small>本次仅检查源应用，未选择接收人。</small>')+
+ (b?'<h3 class="pass">'+(serverMode?'服务器提交归档已准备':'试打包通过')+' · '+b.files+' 个文件</h3><div class="row">'+(serverMode?'服务器上传归档':'xbot_robot.zip')+'<span class="right">'+(b.archiveBytes??b.robotBytes).toLocaleString()+' 字节</span></div><div class="row">package.json<span class="right">'+b.packageBytes.toLocaleString()+' 字节</span></div><small>'+(serverMode?'确认后只把该归档上传到迁移中枢；签名、账号核对和云端创建由服务器完成。':'已清理临时文件，尚未上传。')+'</small>':'')+
+ (check.errors.length?'<div class="error">'+list(check.errors)+'</div>':'')+
+ (!check.available?'<div class="warning">当前不能提交迁移，请查看上方警告和接收人状态。</div>':'')+'</div>'
+}
+$('start').onclick=async()=>{
+ if(!src)return show('请选择源应用','从应用列表选择一个未加密的开发版应用。')
+ if(cloudReady&&!recipients.length)return openBook(true)
+ const data={src,users:recipients.map(r=>r.user)}
+ $('start').disabled=true
+ $('start').textContent=serverMode?'正在检查并生成服务器归档…':'正在检查依赖和打包…'
+ try{
+  const check=await api('preflight',data)
+  const text=review(check)
+  if(!check.available||check.errors.length)return show('迁移前检查',text)
+  show(serverMode?'确认提交到迁移中枢（'+data.users.length+' 个账号）':'确认迁移到 '+data.users.length+' 个云端账号',text,'确认提交',async()=>{
+   $('content').textContent=serverMode?'正在上传归档到迁移中枢，由服务器执行迁移，请保持页面开启。':'正在提交并验证云端应用，请保持页面开启。'
+   const rows=await api('submit',{...data,plan:check.plan,confirmed:true})
+   historyRows=[...rows].reverse().concat(historyRows).slice(0,50)
+   recipients=recipients.filter(r=>!rows.some(x=>x.ok&&x.user===r.user))
+   config()
+   show(serverMode?'服务器迁移结果':'云端迁移结果',esc(rows.map(r=>r.user+' · '+r.message).join('\n')))
+  })
+ }catch(e){fail(e)}finally{$('start').disabled=false;$('start').innerHTML=icon('shield')+'迁移前检查'}
+}
+$('help').onclick=()=>{
+ const localText='选择源应用，在「选择目标账号」中勾选接收人。请先在账号管理中为接收人保存影刀密码；也可使用「从影刀选择」添加客户端已记住的账号，但仍需编辑接收人填写云端授权密码。右侧「登录影刀」「核对当前账号」只核对官方客户端登录身份，不会读取其中的密码。\n\n点击「迁移前检查」核对流程、扩展、元素库和接收人。确认提交后，内置客户端会登录每个目标账号，确认其为个人版，再上传流程包和清单并回查目标应用。非个人账号、身份不一致、缺少密码或缺少签名工具时不会上传；签名应用会用本机影刀官方运行时为临时副本重签。\n\n检查只生成临时副本，不改写源应用；提交前可随时取消。'
+ const serverText='选择源应用，在「选择目标账号」中勾选接收人。可以在「账号管理」添加、编辑接收人并设置影刀密码；账号随当前密钥使用，密码只发送并保存在服务器的 Windows 凭据管理器，客户端不保存。本机「从影刀选择」「登录影刀」「核对当前账号」不适用于中枢迁移。\n\n点击「迁移前检查」会在本机生成服务器提交归档并登记计划；确认提交后只把归档上传到迁移中枢，由服务器校验源应用、使用服务器上的影刀运行时重签临时副本、登录目标账号、上传流程包并回查目标应用。\n\n源应用不会在本地改写；目标账号密码不会保存在客户端。服务器未配置接收人的影刀密码，或未安装签名运行时，检查阶段会被拒绝。社区版或基础账号不能使用高级或自定义指令集，相关应用会被服务端拒绝。'
+ show('使用帮助',serverMode?serverText:localText)
+}
+function view(records){
+ $('grid').hidden=records;$('historyPanel').hidden=!records
+ $('home').classList.toggle('active',!records);$('records').classList.toggle('active',records)
+ document.querySelector('h1').textContent=records?'迁移记录':'应用迁移'
+ document.querySelector('#hero p').textContent=records?'仅显示本次服务运行期间最近 50 条云端提交记录。':'选择企业账号的应用，检查迁移到个人账号所需的依赖和权限。'
+ $('log').innerHTML=historyRows.map(r=>'<div class="row head border">'+esc(r.time+' · '+r.name+' → '+r.user+' · '+r.message)+'</div>').join('')||'<div class="empty">暂无云端提交记录</div>'
+}
+$('home').onclick=()=>view(false);$('records').onclick=()=>view(true)
+scan().catch(fail)
+</script></html>

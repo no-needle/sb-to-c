@@ -1,0 +1,6 @@
+{$DOMAIN} {
+    request_body {
+        max_size 16384
+    }
+    reverse_proxy server:8171
+}

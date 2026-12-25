@@ -1,0 +1,51 @@
+<style>
+#ydDialog{font:14px "Microsoft YaHei UI",sans-serif;color:#1b3159;box-sizing:border-box;width:434px;max-width:95vw;padding:34px;border:none;border-radius:18px;box-shadow:0 15px 65px #12336b1c;margin:auto}
+#ydDialog::backdrop{background:#233b6544}
+#ydDialog h2{font-size:22px;margin:0 0 10px}
+#ydDialog small{font-size:13px;color:#7183a0}
+#ydDialog p{white-space:pre-line;line-height:2;background:#f3f7ff;padding:14px 16px;border-radius:10px;margin:20px 0;color:#47618d}
+#ydDialog input,#ydDialog button{box-sizing:border-box;border-radius:8px;height:44px;width:100%;font:inherit;display:block;border:1px solid #d6e2f9;padding:0 13px;margin-top:12px}
+#ydDialog button{cursor:pointer;background:white;color:#2564fa;text-align:center}
+#ydDialog #ydGo{background:#2564fa;color:white;font-weight:600}
+#ydDialog button:disabled{opacity:.55}
+#ydDialog #ydMsg{color:#ba4820;display:block;margin-top:12px}
+#licStatus{color:#2564fa;font-size:13px;white-space:nowrap}
+body.ydLock{margin:0;background:radial-gradient(ellipse at 50% 45%,#fff,#ecf3ff);min-height:100vh}
+body.ydLock #ydDialog::backdrop{background:transparent}
+</style>
+<dialog id="ydDialog"><h2>影刀迁移助手</h2><small>设备编号　<span id="ydDevice"></span></small>
+<p id="ydInfo">正在验证授权…</p>
+<form id="ydForm"><input id="ydCode" required type="password" placeholder="输入试用码或管理员发放的授权码" autocomplete="off" maxlength="80"><button id="ydGo">激活授权</button></form>
+<button id="ydRefresh">重新验证</button><button id="ydExit">返回工作台</button><small id="ydMsg"></small></dialog>
+<script>
+(()=>{
+const el=id=>document.getElementById(id), dlg=el('ydDialog'), badge=el('licStatus')
+const date=n=>new Date(n*1000).toLocaleString('zh-CN',{hour12:false})
+if(!badge){document.body.className='ydLock';dlg.oncancel=e=>e.preventDefault();el('ydExit').style.display='none';dlg.showModal()}
+else{badge.onclick=()=>{dlg.showModal();check()};el('ydExit').onclick=()=>dlg.close()}
+let busy=false
+async function check(force=false,code=''){
+ if(busy)return
+ busy=true
+ el('ydGo').disabled=el('ydRefresh').disabled=true
+ try{
+ const r=await fetch('/license',{method:'POST',headers:{'X-Session':'__TOKEN__'},body:JSON.stringify({force,code})})
+ const {ok,message,device,info:i}=await r.json()
+ if(ok&&(!badge||code)||!ok&&badge){location.reload();return}
+ el('ydDevice').textContent=device
+ el('ydMsg').textContent=message==='授权正常'?'':message
+ if(ok){
+ const remain=i.expiry?'剩余 '+Math.ceil((i.expiry-i.now)/86400)+' 天':'永久授权'
+ badge.textContent='已授权 · '+remain
+ el('ydInfo').textContent=[i.hint+'…　'+remain,'激活时间　'+date(i.first),'有效期至　'+(i.expiry?date(i.expiry):'永久'),'绑定设备　'+i.used+' / '+i.seats].join('\n')
+ el('ydGo').textContent='更换密钥'
+ }else el('ydInfo').textContent='激活后即可使用应用迁移、服务器迁移与迁移记录。请联网验证本机授权。'
+ }catch{el('ydMsg').textContent='本地服务连接失败'}
+ finally{busy=false;el('ydGo').disabled=el('ydRefresh').disabled=false}
+}
+el('ydForm').onsubmit=e=>{e.preventDefault();check(true,el('ydCode').value.trim());el('ydCode').value=''}
+el('ydRefresh').onclick=()=>check(true)
+check();setInterval(()=>check(),30000)
+})()
+</script>
+
