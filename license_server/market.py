@@ -104,9 +104,28 @@ def mount(app, db, current, sessions):
             raise HTTPException(404, "轻量执行器暂未发布")
         return path
 
+    def server_file(request):
+        # 固定下载目标，避免把企业授权扩大到任意文件。签名状态仅在发行方确认后标记。
+        grant(request)
+        path = Path(os.getenv("NLING_SERVER_FILE") or "/downloads/Enling-Server-Setup.exe")
+        if not path.is_file():
+            raise HTTPException(404, "调度中心暂未发布")
+        return path
+
+    @app.get("/account/server/info")
+    def server_info(request: Request, response: Response):
+        return _release_info(server_file(request), response)
+
+    @app.get("/account/server")
+    def server_download(request: Request):
+        return FileResponse(server_file(request), media_type="application/octet-stream",
+                            filename="Enling-Server-Setup.exe", headers={"Cache-Control": "private, no-store"})
+
     @app.get("/account/executor/info")
     def executor_info(request: Request, response: Response):
-        path = executor_file(request)
+        return _release_info(executor_file(request), response)
+
+    def _release_info(path, response):
         response.headers["Cache-Control"] = "private, no-store"
         digest = hashlib.sha256()
         with path.open("rb") as stream:

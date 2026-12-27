@@ -175,6 +175,7 @@ class LicenseTests(unittest.TestCase):
         def register(**kw):
             return self.signup(json=user|kw)
         self.assertEqual(register(consent=False).status_code,400)
+        self.assertIn(self.client.get("/account/server").status_code,(401,403))
         self.assertIn(self.client.get("/account/executor").status_code,(401,403))
         first=register().json()
         # 临时下载目录模拟官网只读挂载，未发布时不能返回空包。
@@ -190,6 +191,12 @@ class LicenseTests(unittest.TestCase):
                 self.assertFalse(info["installer"])
                 installer = file.with_name("Enling-Setup.exe")
                 installer.write_bytes(b"offline-installer")
+                with patch.dict("os.environ", {"NLING_SERVER_FILE": str(installer)}):
+                    info = self.client.get("/account/server/info").json()
+                    response = self.client.get("/account/server")
+                    self.assertEqual(info["sha256"], hashlib.sha256(response.content).hexdigest())
+                    self.assertIn("Enling-Server-Setup.exe", response.headers["content-disposition"])
+                    self.assertEqual(response.content,b"offline-installer")
                 with patch.dict("os.environ", {"NLING_EXECUTOR_FILE": str(installer)}):
                     info = self.client.get("/account/executor/info").json()
                     self.assertTrue(info["installer"])

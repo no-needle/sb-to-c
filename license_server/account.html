@@ -113,6 +113,14 @@ body:has(#auth:not([hidden])) main{background:radial-gradient(ellipse at 12% 32%
 <p>从客服、运营或财务的日常工作中选一个场景，看看 AI 能接手哪些步骤，哪些决定仍由团队把关。</p>
 <div class="actions"><a class="btn primary" href="/solutions">查看行业方案</a><a class="btn" href="/#contact">预约需求评估</a></div></div>
 <div id="myApps" hidden><h2>应用中心</h2>
+<div class="executor" id="serverDownloadPanel" style="margin-bottom:16px"><div>
+<small>WINDOWS x64 · 企业主机</small><h3>恩零调度中心</h3>
+<p>在一台常驻主机上安装，集中管理应用、设备和任务。内置管理界面与运行环境。</p>
+<details><summary>安装说明与文件校验</summary>
+<p>运行 Enling-Server-Setup.exe，在本机浏览器设置管理员密码。登录后进入「服务器配置」，按需设置数据库和设备网关。默认仅本机访问，保持服务窗口打开。</p>
+<p>当前安装包未进行 Windows 代码签名。请核对来源与 SHA-256，遵守企业软件安装策略。</p>
+<code id="serverHash"></code></details></div>
+<div><a id="serverDownload" class="btn" hidden href="/account/server">下载调度中心</a><span id="serverStatus" role="status">正在检查发行包…</span></div></div>
 <div class="executor"><div><small>WINDOWS · 企业设备</small><h3>恩零桌面执行器</h3>
 <p>在桌面绑定企业设备，查看任务状态和运行记录。收起到系统托盘后仍可接单，空闲时自动检查签名更新。</p>
 <details><summary>安装与升级说明</summary>
@@ -235,7 +243,22 @@ async function loadExecutor(){
   $('executorStatus').textContent='发行包暂不可用'
  }
 }
+async function loadServer(){
+ try{
+  const response=await fetch('/account/server/info',{cache:'no-store'})
+  if(!response.ok)throw Error()
+  const info=await response.json()
+  $('serverHash').textContent='SHA-256 '+info.sha256
+  $('serverDownload').textContent='下载调度中心 EXE · '+(info.size/1048576).toFixed(1)+' MB'
+  $('serverDownload').hidden=false
+  $('serverStatus').textContent='当前版本未签名'
+ }catch{
+  $('serverDownload').hidden=true
+  $('serverStatus').textContent='发行包暂不可用'
+ }
+}
 async function loadPackages(){
+ loadServer()
  loadExecutor()
  const list=$('appPackages')
  $('myApps').hidden=false

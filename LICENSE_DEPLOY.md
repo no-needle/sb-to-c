@@ -81,3 +81,7 @@
 ### Windows 离线发行包
 
 将 Enling-Setup.exe 发布到 license_server/downloads/。默认优先提供该文件，不存在时回退到 enling-lite.zip。显式设置 NLING_EXECUTOR_FILE 时始终使用指定文件，若以前配置了 ZIP 绝对路径，请改为 EXE 路径或移除该设置。企业用户仍通过 /account/executor 下载，/account/executor/info 返回 installer 标记、大小和 SHA-256。部署时应先完成 Windows 发行签名，再在服务器下载目录原子替换文件。EXE 不用于网关自动升级。
+
+## 企业调度中心下载
+
+将 Enling-Server-Setup.exe 单独发布到官网只读下载目录，或配置 NLING_SERVER_FILE 指向该文件。企业账号通过 /account/server/info 获取文件大小和 SHA-256，通过 /account/server 下载。上线前检查未登录请求被拒绝，容器内文件哈希应与发布机一致。现版本未签名，签名后需同步修改账户页上的签名提示。执行器包单独管理。
