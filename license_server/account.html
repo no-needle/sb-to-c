@@ -121,7 +121,7 @@ body:has(#auth:not([hidden])) main{background:radial-gradient(ellipse at 12% 32%
 <p>当前安装包未进行 Windows 代码签名。请核对来源与 SHA-256，遵守企业软件安装策略。</p>
 <code id="serverHash"></code></details></div>
 <div><a id="serverDownload" class="btn" hidden href="/account/server">下载调度中心</a><span id="serverStatus" role="status">正在检查发行包…</span></div></div>
-<div class="executor"><div><small>WINDOWS · 企业设备</small><h3>恩零桌面执行器</h3>
+<div class="executor" id="executorDownloadPanel"><div><small>WINDOWS · 企业设备</small><h3>恩零桌面执行器</h3>
 <p>在桌面绑定企业设备，查看任务状态和运行记录。收起到系统托盘后仍可接单，空闲时自动检查签名更新。</p>
 <details><summary>安装与升级说明</summary>
 <p id="installGuide">解压后运行 Install-Enling.cmd，再运行 Start-Enling.cmd，在绑定窗口填写调度地址、设备编号和管理员提供的两项密钥。首次安装需要联网及 Python 3.12 或 winget。</p>
@@ -235,9 +235,10 @@ async function loadExecutor(){
    $('installGuide').textContent='双击 Enling-Setup.exe，选择安装并打开执行器，按提示绑定企业设备。适用于 Windows x64，已包含 Python 和插件运行依赖，无需另行安装。'
   }
   const size=info.size>=1048576?(info.size/1048576).toFixed(1)+' MB':Math.ceil(info.size/1024)+' KB'
-  $('executorDownload').textContent=(info.installer?'下载 Windows 安装器':'下载 ZIP 版')+' · '+size
+  $('executorDownload').textContent=(info.installer?'下载执行器 EXE':'下载 ZIP 版')+' · '+size
   $('executorDownload').hidden=false
-  $('executorStatus').textContent=''
+  // 根据本次发行文件的校验值提示 Windows 签名状态，回退 ZIP 时不显示。
+  $('executorStatus').textContent=info.installer && info.sha256==='e5cfd2054a7b770a49456af36eb1389b72f19aaa727cdbea50f0b81e2d74df1e'?'当前版本未签名，请核对 SHA-256':''
  }catch{
   $('executorDownload').hidden=true
   $('executorStatus').textContent='发行包暂不可用'
