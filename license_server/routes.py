@@ -19,7 +19,16 @@ def mount(app, db, rate, provider):
         q(
             "CREATE TABLE IF NOT EXISTS reservations(id TEXT PRIMARY KEY, owner TEXT, expires BIGINT, body TEXT)"
         )
+        q("""CREATE TABLE IF NOT EXISTS desktop_usage(
+            id TEXT PRIMARY KEY, card TEXT REFERENCES cards(id), reserved INT,
+            used INT, created BIGINT)""")
     jobs = threading.BoundedSemaphore(2)
+
+    def check_balance(q, owner, count):
+        credit = q("SELECT c.card,c.remaining FROM credits c JOIN bindings b ON c.card=b.card JOIN profiles p ON p.card=c.card WHERE b.token=?", owner).fetchone()
+        if credit and credit["remaining"] < count:
+            raise HTTPException(409, "迁移次数不足，每个请求需要一次。邀请好友注册可增加次数。")
+        return credit
 
     def card_for(req):
         device = req.headers.get("x-device", "")
@@ -29,7 +38,7 @@ def mount(app, db, rate, provider):
         owner = hashlib.sha256(token[7:].encode()).hexdigest()
         with db() as q:
             row = q(
-                "SELECT c.id FROM cards c JOIN bindings b ON b.card=c.id WHERE b.token=? AND b.device=? AND c.active=1 AND (c.expiry=0 OR c.expiry>?)",
+                "SELECT c.id FROM cards c JOIN trial_users u ON c.id=u.card JOIN bindings b ON b.card=c.id WHERE b.token=? AND b.device=? AND c.active=1 AND (c.expiry=0 OR c.expiry>?)",
                 owner,
                 device,
                 int(time.time()),
@@ -37,6 +46,33 @@ def mount(app, db, rate, provider):
             if not row:
                 raise HTTPException(403, "授权失效或已解绑")
             return row["id"], owner, device
+
+    @app.post("/migration/usage")
+    def desktop_usage(req: Request, d: dict):
+        import os
+        if os.getenv("NLING_EXECUTION") != "desktop":
+            raise HTTPException(404)
+        rate(req, 60)
+        cid, owner, _ = card_for(req)
+        job = d.get("id")
+        if not isinstance(job,str) or not re.fullmatch("[a-f0-9]{32}",job):
+            raise HTTPException(400,"任务编号无效")
+        with db() as q:
+            if "used" in d:
+                # Older clients report completion. The request has already been charged.
+                return {"ok":True}
+            if q("SELECT 1 FROM desktop_usage WHERE id=?",job).fetchone():
+                raise HTTPException(409,"任务已登记，请勿重复提交")
+            debit_request(q,owner,job)
+            q("INSERT INTO desktop_usage VALUES(?,?,1,1,?)",job,cid,int(time.time()))
+        return {"ok":True}
+
+    def debit_request(q,owner,job):
+        credit = check_balance(q,owner,1)
+        if credit:
+            q("UPDATE credits SET remaining=remaining-1 WHERE card=?",credit["card"])
+            q("INSERT INTO credit_log VALUES(?,?,?,?,?,?)",job,credit["card"],
+              time.time_ns()//1000000,"迁移请求",-1,"")
 
     def authorize(req):
         cid, owner, _ = card_for(req)
@@ -204,6 +240,7 @@ def mount(app, db, rate, provider):
         key = secrets.token_urlsafe(32)
         now = int(time.time())
         with db() as q:
+            check_balance(q, owner, 1)
             q("DELETE FROM reservations WHERE expires<=? OR owner=?", now, owner)
             q(
                 "INSERT INTO reservations VALUES(?,?,?,?)",
@@ -251,10 +288,10 @@ def mount(app, db, rate, provider):
                     raise HTTPException(400, "上传内容与确认时不一致")
                 if not all(allowed(t["user"]) for t in plan["targets"]):
                     raise HTTPException(403, "授权发生变化，请重新检查")
+                with db() as q:
+                    debit_request(q,owner,secrets.token_hex(16))
                 try:
-                    return await run_in_threadpool(
-                        execute, stream, plan, provider, allowed
-                    )
+                    return await run_in_threadpool(execute,stream,plan,provider,allowed)
                 except Invalid as exc:
                     raise HTTPException(400, str(exc)) from None
                 except Exception:

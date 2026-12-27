@@ -1,0 +1,30 @@
+services:
+  nling-web:
+    image: nling-site:account-v1
+    build:
+      context: ..
+      dockerfile: license_server/Dockerfile
+    restart: unless-stopped
+    volumes:
+      - data:/data
+      - ./downloads:/downloads:ro
+    environment:
+      SB_MIGRATE_PROVIDER: "none"
+      NLING_MARKET_URL: ${NLING_MARKET_URL:-}
+      NLING_MARKET_ACCOUNTS: ${NLING_MARKET_ACCOUNTS:-}
+      NLING_EXECUTION: desktop
+      YD_DOWNLOAD: /downloads/assistant.exe
+      YD_PROXY: ${CADDY_IP:?}
+    env_file:
+      - path: ../ops.env
+        required: false
+    networks: [gateway,ops]
+volumes:
+  data:
+networks:
+  ops:
+    external: true
+    name: enling_private
+  gateway:
+    external: true
+    name: deploy_myapi_net

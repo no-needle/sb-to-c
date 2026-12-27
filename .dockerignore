@@ -12,3 +12,6 @@ tools
 skills
 .analysis-deps
 license_server/downloads
+
+ops.env
+**/ops.env

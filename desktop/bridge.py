@@ -336,7 +336,61 @@ def submit(data):
     return rows
 
 
+batch_plans = {}
+
+
+def desktop_dispatch(action, data):
+    from sb_migrate import web as local
+    if action == "/scan":
+        return dict(local.dispatch(action,data),mode="desktop")
+    if action == "/recipient":
+        batch_plans.clear()
+    if action == "/preflight":
+        batch_plans.clear()
+        sources = data.get("sources") or [data.get("src")]
+        if not isinstance(sources,list) or len(set(sources)) != len(sources):
+            raise ValueError("请选择不重复的应用")
+        checks, planned = [], []
+        for src in sources:
+            check = local.preflight(dict(data,src=src))
+            checks.append(check)
+            if check.get("plan"):
+                planned.append(local.plans.pop(check["plan"]))
+        token = None
+        if planned and len(planned)==len(checks):
+            token = secrets.token_urlsafe()
+            batch_plans[token] = (time.monotonic()+600,planned)
+        return dict(checks=checks,plan=token)
+    if action != "/submit":
+        return local.dispatch(action, data)
+    if data.get("confirmed") is not True:
+        raise ValueError("请先确认迁移")
+    expires, planned = batch_plans.pop(data.get("plan"),(0,[]))
+    if not planned or expires <= time.monotonic():
+        raise ValueError("批次已过期或已提交，请重新检查")
+    from sb_migrate import yingdao
+    if not yingdao.CLIENT_AUTHORIZATION:
+        raise ValueError("请先在本机配置 YD_CLIENT_AUTHORIZATION 并重启客户端，未扣次数")
+    _server_post("/migration/usage",dict(id=secrets.token_hex(16)))
+    rows = []
+    for plan in planned:
+        token = secrets.token_urlsafe()
+        plan["expires"] = time.monotonic()+600
+        local.plans[token] = plan
+        try:
+            rows.extend(local.submit(dict(src=plan["source"],users=plan["users"],
+                                          plan=token,confirmed=True)))
+        except Exception as exc:
+            rows.append(dict(name=plan["check"]["name"],user="本机检查",ok=False,
+                             message=str(exc),time=datetime.now().strftime("%Y-%m-%d %H:%M:%S")))
+        finally:
+            local.plans.pop(token,None)
+    return rows
+
+
 def dispatch(action, data):
+    if LIC is not None and getattr(LIC, "info", {}).get("desktop"):
+        return desktop_dispatch(action, data)
     if not isinstance(data, dict):
         raise ValueError("请求格式无效")
     if action == "/scan":
@@ -402,7 +456,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_error(403)
         try:
             size = int(self.headers["Content-Length"])
-            if not 0 < size <= 32768:
+            if not 0 < size <= (64*1024*1024 if self.path == "/preflight" else 32768):
                 raise ValueError("请求长度无效")
             data = json.loads(self.rfile.read(size))
             if not lock.acquire(False):

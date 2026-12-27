@@ -1,23 +1,37 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>影刀迁移助手 · 授权中心</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>恩零 · 用户管理</title>
 <style>
 [hidden]{display:none!important}
 *{box-sizing:border-box}body{margin:0;background:#f4f7fc;color:#172c50;font:14px/1.6 "Microsoft YaHei UI",sans-serif}header{background:white;border-bottom:1px solid #e2eaf8}main,nav{margin:auto;max-width:1240px;padding:20px 4%}nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}strong{font-size:18px}b{color:#2564fa}section,dialog,article{background:white;border:1px solid #dfe8f7;border-radius:16px;padding:24px;margin:16px auto}#login{max-width:390px;margin:12vh auto}input,button,select{font:inherit;color:inherit;background:white;border:1px solid #d7e2f7;border-radius:8px;padding:9px 12px}button{color:#245ee7;cursor:pointer}button:hover{background:#eff5ff}.primary{background:#2564fa;color:white;border:0}.primary:hover{background:#164ddd}label{display:block;color:#607494;margin:12px 0}label>*{display:block;width:100%;margin-top:6px}dialog{margin:auto;width:470px;max-height:90vh}dialog::backdrop{background:#19305055}table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{text-align:left;border-bottom:1px solid #eef2fa;padding:14px 10px}th{background:#f5f8ff;color:#607494}td button{padding:5px 10px}#stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}article{width:100%;color:#7185a7}article b{display:block;font-size:27px}pre{white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}h2{margin-top:0}h3{margin:18px 0 8px;font-size:15px}.grow{flex:1}small{color:#7889a7}#desk section{overflow:auto}
 </style>
-<header><nav><strong><b>影刀迁移助手</b>　授权中心</strong><span class="grow"></span><button id="out" hidden>退出登录</button></nav></header>
+<header><nav><strong><b>恩零</b>　用户管理</strong><span class="grow"></span><button id="out" hidden>退出登录</button></nav></header>
 <main>
-<section id="login"><h2>管理员登录</h2><form id="auth"><label>管理员令牌<input id="password" type="password" autocomplete="current-password" required></label><label>动态验证码<input id="otp" placeholder="未启用时留空" autocomplete="one-time-code"></label><button class="primary">登录授权中心</button></form></section>
-<div id="desk" hidden><div id="stats"></div><section><div class="row"><strong class="grow">授权密钥</strong><input type="search" id="search" placeholder="搜索备注或密钥前缀"><button id="reload">刷新</button><button class="primary" id="add">＋ 生成密钥</button></div><br>
-<table><thead><tr><th>密钥前缀</th><th>备注</th><th>状态</th><th>到期时间</th><th>设备</th><th>操作</th></tr></thead><tbody id="rows"></tbody></table></section></div>
+<section id="login"><h2>管理员登录</h2><form id="auth"><label>管理员令牌<input id="password" type="password" autocomplete="current-password" required></label><label>动态验证码<input id="otp" placeholder="未启用时留空" autocomplete="one-time-code"></label><button class="primary">登录用户管理</button></form></section>
+<div id="desk" hidden><section><details><summary style="cursor:pointer">官网咨询（最近 50 条）</summary>
+<button id="refreshLeads">刷新咨询</button><div id="leads" style="overflow-wrap:anywhere"></div></details></section>
+<div id="stats"></div><section>
+<div class="row"><strong class="grow">应用发布与授权</strong><button id="openOps">管理应用</button></div>
+<div id="opsPanel" hidden>
+<p>上传已签名的 .enplugin 安装包。授权覆盖该应用所有版本，期限从确认时起重新计算。到期或撤销后不能再次下载，已安装版本可继续运行。</p>
+<div class="row"><input id="appFile" type="file" accept=".enplugin"><button id="publishApp">发布签名包</button><button id="refreshApps">刷新列表</button></div>
+<div id="versions"></div>
+<div class="row"><label class="grow">企业账户<select id="grantCompany"></select></label>
+<label class="grow">授权应用<select id="grantPlugin"></select></label>
+<label>下载期限<select id="grantDays"><option value="7">7 天试用</option><option value="14">14 天试用</option><option value="30">30 天</option><option value="90">90 天</option><option value="365">365 天</option><option value="0">长期</option></select></label>
+<button class="primary" id="applyGrant">确认授权</button></div>
+<p id="opsStatus" role="status"></p>
+<table><thead><tr><th>企业账户</th><th>应用</th><th>下载权限</th><th>最后修改</th><th>操作</th></tr></thead><tbody id="grantRows"></tbody></table>
+</div></section><section><div class="row"><strong class="grow">注册用户</strong><button id="potential" class="primary">筛选意向企业</button><button id="clearFilter">清空筛选</button><button id="reload">刷新</button></div>
+<div class="row" style="margin:16px 0">
+<input type="search" id="search" class="grow" placeholder="账号、企业、行业、邮箱或联系人">
+<select id="typeFilter"><option value="">全部用户</option><option value="company">企业</option><option value="personal">个人</option></select>
+<select id="intentFilter"><option value="">全部意向</option><option>仅体验工具</option><option>了解定制方案</option><option>预约产品演示</option><option>近期计划采购</option></select>
+<select id="stageFilter"><option value="">全部跟进状态</option></select>
+<select id="contactFilter"><option value="">联系许可</option><option value="yes">同意联系</option><option value="no">未同意联系</option></select>
+</div><p id="matches"></p>
+<table><thead><tr><th>账号</th><th>用户类型</th><th>企业名称</th><th>合作意向</th><th>联系许可</th><th>跟进状态</th><th>剩余次数</th><th>注册日期</th><th>操作</th></tr></thead><tbody id="rows"></tbody></table></section></div>
 </main>
-<dialog id="issue"><h2>生成密钥</h2><form id="generate">
-<label>客户备注<input name="note" maxlength="120"></label>
-<label>计时方式<select id="mode"><option value="first">首次激活开始</option><option value="now">生成时开始</option><option value="fixed">指定到期时间</option><option value="forever">永久授权</option></select></label>
-<label id="duration">授权天数<input name="days" type="number" min="1" max="36500" value="30" required list="options"><datalist id="options"><option>1</option><option>7</option><option>30</option><option>90</option><option>365</option></datalist></label>
-<label id="fixed" hidden>到期时间<input type="datetime-local" name="expiry"></label>
-<label>激活截止时间（可选）<input type="datetime-local" name="deadline"></label>
-<div class="row"><label>设备上限<input name="seats" type="number" min="1" max="1000" value="1" required></label><label>生成数量<input name="count" type="number" min="1" max="500" value="1" required></label></div>
-<button type="button" onclick="this.closest('dialog').close()">取消</button> <button class="primary">生成并查看</button></form></dialog>
 <dialog id="details"><h2 id="title"></h2><div id="content"></div><br><button onclick="this.closest('dialog').close()">关闭</button></dialog>
 <script>
 const $=id=>document.getElementById(id),date=t=>t?new Date(t*1000).toLocaleString('zh-CN',{hour12:false}):'永久',stamp=s=>Math.floor(new Date(s).getTime()/1000)
@@ -30,53 +44,103 @@ if(!r.ok)throw Error(x.detail||'操作失败')
 return x
 }
 window.onunhandledrejection=e=>alert(e.reason.message)
-$('auth').onsubmit=async e=>{e.preventDefault();session=(await api('login',{password:$('password').value,otp:$('otp').value})).session;e.target.reset();$('login').hidden=true;$('desk').hidden=$('out').hidden=false;await load()}
+$('auth').onsubmit=async e=>{e.preventDefault();session=(await api('login',{password:$('password').value,otp:$('otp').value})).session;e.target.reset();$('login').hidden=true;$('desk').hidden=$('out').hidden=false;await load();await loadLeads()}
 $('out').onclick=async()=>{await api('logout');location.reload()}
 function status(c){return !c.active?'已禁用':c.expiry&&c.expiry<=now||!c.first_use&&c.deadline&&c.deadline<=now?'已过期':c.first_use?'已激活':'待激活'}
+async function loadLeads(){
+ const {items}=await api('inquiries')
+ const list=$('leads')
+ list.replaceChildren()
+ list.parentElement.querySelector('summary').textContent='官网咨询 · '+items.length+' 条（最多显示最近 50 条）'
+ for(const item of items){
+  const row=put(list,'article','')
+  put(row,'hr','')
+  put(row,'strong',date(item.created)+' · '+item.kind+' · '+item.contact)
+  put(row,'p',item.need).style.whiteSpace='pre-wrap'
+  btn(row,'删除咨询',async()=>{
+   if(!confirm('确认永久删除这条咨询及联系方式？'))return
+   await api('delete_inquiry',{id:item.id})
+   await loadLeads()
+  })
+ }
+}
+$('refreshLeads').onclick=loadLeads
 async function load(){({cards,now}=await api('list'));render()}
 function put(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
 function btn(el,text,run){put(el,'button',text).onclick=run}
+const stages=['未跟进','已联系','有意向','推进中','已成交','暂无意向']
+for(const stage of stages)put($('stageFilter'),'option',stage)
+const filters=['typeFilter','intentFilter','stageFilter','contactFilter']
+let potentialOnly=false
+function potential(c){
+ return c.kind==='company' && c.active && c.info.allow_contact &&
+  !['已成交','暂无意向'].includes(c.stage) &&
+  (c.info.intent!=='仅体验工具'||['有意向','推进中'].includes(c.stage))
+}
+function resetFilters(){
+ for(const id of [...filters,'search'])$(id).value=''
+ potentialOnly=false
+}
+$('clearFilter').onclick=()=>{resetFilters();render()}
+$('potential').onclick=()=>{resetFilters();potentialOnly=true;$('typeFilter').value='company';$('contactFilter').value='yes';render()}
+for(const id of filters)$(id).onchange=()=>{potentialOnly=false;render()}
 function render(){
-$('stats').replaceChildren()
-for(const s of ['密钥总数','已激活','待激活','7 天内到期','已过期','已禁用']){
-const n=cards.filter(c=>s==='密钥总数'||status(c)===s||s==='7 天内到期'&&c.active&&c.expiry>now&&c.expiry-now<604800).length
-put(put($('stats'),'article',s),'b',n)}
-$('rows').replaceChildren()
-for(const c of cards.filter(c=>(c.note+c.hint).toLowerCase().includes($('search').value.toLowerCase()))){
-const row=put($('rows'),'tr','')
-for(const v of [c.hint+'…',c.note||'—',status(c),c.days&&!c.expiry?'激活后 '+c.days+' 天':date(c.expiry),c.devices.length+' / '+c.seats])put(row,'td',v)
-btn(put(row,'td',''),'管理',()=>manage(c))}
-if(!$('rows').children.length)put($('rows'),'tr','暂无密钥')
+ $('stats').replaceChildren()
+ const companies=cards.filter(c=>c.kind==='company')
+ for(const [label,count] of [['注册总数',cards.length],['个人用户',cards.length-companies.length],['企业用户',companies.length],['意向企业',cards.filter(potential).length],['已成交',companies.filter(c=>c.stage==='已成交').length]]){
+  put(put($('stats'),'article',label),'b',count)
+ }
+ $('rows').replaceChildren()
+ const keyword=$('search').value.toLowerCase().trim()
+ const [type,intent,stage,contact]=filters.map(id=>$(id).value)
+ for(const c of cards){
+  const i=c.info,company=c.kind==='company'
+  if(potentialOnly&&!potential(c)||type&&type!==c.kind||intent&&intent!==i.intent||stage&&stage!==c.stage&&company||stage&&!company)continue
+  if(contact&&(!company||i.allow_contact!==(contact==='yes')))continue
+  if(![c.hint,c.email,c.followup,c.inviter,...Object.values(i)].join(' ').toLowerCase().includes(keyword))continue
+  const row=put($('rows'),'tr','')
+  const values=[c.hint+(c.active?'':'（禁用）'),company?'企业':'个人',i.company||'—',i.intent||'—',company?(i.allow_contact?'同意':'未同意'):'—',company?c.stage:'—',c.remaining??'按期限',new Date(c.created*1000).toLocaleDateString('zh-CN')]
+  for(const v of values)put(row,'td',v)
+  btn(put(row,'td',''),company?'详情与跟进':'详情',()=>manage(c))
+ }
+ $('matches').textContent='共 '+$('rows').children.length+' 条'+(potentialOnly?' · 已同意联系且表达合作意向或跟进中，排除禁用、已成交及暂无意向的企业。':'')
+ if(!$('rows').children.length)put($('rows'),'tr','暂无匹配用户')
 }
 $('reload').onclick=load;$('search').oninput=render
-$('add').onclick=()=>$('issue').showModal()
-$('mode').onchange=()=>{$('duration').hidden=['fixed','forever'].includes($('mode').value);$('fixed').hidden=$('mode').value!=='fixed';$('generate').elements.expiry.required=!$('fixed').hidden}
 function detail(title){$('title').textContent=title;$('content').replaceChildren();$('details').showModal();return $('content')}
-$('generate').onsubmit=async e=>{
-e.preventDefault();const d=Object.fromEntries(new FormData(e.target));const m=$('mode').value
-const submit=e.submitter;submit.disabled=true
-try{
-const {keys}=await api('issue',{note:d.note,count:+d.count,seats:+d.seats,days:$('duration').hidden?0:+d.days,immediate:m==='now',expiry:m==='fixed'?stamp(d.expiry):0,deadline:d.deadline?stamp(d.deadline):0})
-$('issue').close();const el=detail('密钥仅显示本次，请妥善保存')
-put(el,'pre',keys.join('\n'))
-btn(el,'下载密钥 TXT',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([keys.join('\r\n')]));a.download='licenses.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)})
-await load()
-}finally{submit.disabled=false}}
 $('details').onclose=()=>$('content').replaceChildren()
 async function manage(c){
-const el=detail(c.hint+'…　'+status(c))
+const el=detail(c.hint+'　'+status(c))
 const act=async(op,d={})=>{await api(op,{id:c.id,...d});$('details').close();await load()}
+put(el,'p','验证邮箱　'+(c.email||'旧账号未绑定'))
+put(el,'p','邀请人　'+(c.inviter||'无')+'　给邀请人增加 '+(c.reward||0)+' 次')
+if(c.kind==='company'){
+ const i=c.info
+ put(el,'h3',i.company+' · 企业自填')
+ put(el,'pre',[i.industry+' · '+i.size,i.person+' · '+i.role,i.contact,i.allow_contact?'同意联系':'未授权联系，请勿主动联系','合作意向　'+i.intent,'业务需求　'+i.need].join('\n'))
+ const stage=put(put(el,'label','跟进状态'),'select','')
+ for(const s of stages)put(stage,'option',s)
+ stage.value=c.stage
+ const note=put(put(el,'label','跟进备注'),'textarea','')
+ note.rows=4;note.maxLength=1000;note.value=c.followup
+ btn(el,'保存跟进',()=>act('followup',{stage:stage.value,note:note.value}))
+}
 put(el,'pre','创建时间　'+date(c.created)+'\n首次激活　'+(c.first_use?date(c.first_use):'尚未激活')+'\n激活截止　'+(c.deadline?date(c.deadline):'不限'))
 const row=put(el,'div','');row.className='row'
+if(c.remaining==null){
 btn(row,'续期',()=>{const n=prompt('增加天数','30');if(n)act('extend',{days:+n})})
 btn(row,'转永久',()=>confirm('确认转为永久授权？')&&act('expiry',{expiry:0}))
+}else put(row,'strong','可用迁移次数 '+c.remaining)
 btn(row,c.active?'禁用':'启用',()=>confirm('确认变更授权状态？')&&act('toggle'))
 btn(row,'设备上限',()=>{const n=prompt('设备上限',c.seats);if(n)act('seats',{seats:+n})})
+if(c.remaining==null){
 const t=put(row,'input','');t.type='datetime-local'
 btn(row,'修改到期日',()=>t.value&&act('expiry',{expiry:stamp(t.value)}))
+}
 for(const dev of c.devices){put(el,'p',dev.device.slice(0,16).toUpperCase()+' · '+date(dev.seen));btn(el,'解绑设备',()=>confirm('确认解绑？')&&act('unbind',{device:dev.device}))}
+if(!c.desktop){
 put(el,'h3','接收人账号与服务器凭据')
-put(el,'small','授权版客户端的「账号管理」和管理中心都可以为当前密钥添加接收人。客户端不保存接收人密码；密码只写入服务器 Windows 凭据管理器。')
+put(el,'small','授权版客户端的「账号管理」和管理中心都可以为当前账号添加接收人。客户端不保存接收人密码；密码只写入服务器 Windows 凭据管理器。')
 const recWrap=put(el,'div','')
 const recForm=put(el,'div','');recForm.className='row'
 const accountInput=put(recForm,'input','');accountInput.placeholder='影刀账号 ID、手机号或邮箱';accountInput.autocomplete='off'
@@ -92,7 +156,7 @@ async function showRecipients(){
   const state=data.ready&&data.ready[account]
   put(line,'small',state&&state.ready?'服务器密码已配置':'服务器密码未配置')
   btn(line,'移除',async()=>{
-   if(!confirm('从当前密钥移除接收人 '+account+'？如果其他密钥没有使用该账号，服务器密码也会删除。'))return
+   if(!confirm('从当前账号移除接收人 '+account+'？如果其他账号没有使用该账号，服务器密码也会删除。'))return
    try{await api('recipient_remove',{id:c.id,account});await showRecipients()}catch(e){alert(e.message)}
   })
   recWrap.append(line)
@@ -105,7 +169,67 @@ btn(recForm,'添加 / 更新密码',async()=>{
  catch(e){alert(e.message)}
 })
 try{await showRecipients()}catch(e){put(recWrap,'small','读取接收人失败：'+e.message)}
+}else put(el,'p','接收账号和凭据由用户在 Windows 桌面端管理。')
 const log=put(el,'pre','')
 btn(el,'最近 100 条记录',async()=>{log.textContent=(await api('log',{id:c.id})).events.map(e=>[date(e.stamp),e.action,e.device.slice(0,16),e.version].join(' ')).join('\n')})
+}
+let library=[]
+const companyLabel=c=>c.info.company+' · '+c.hint
+async function refreshApps(){
+ const data=await api('app_inventory')
+ library=data.items
+ const accounts=$('grantCompany'),plugins=$('grantPlugin')
+ const selected=accounts.value,app=plugins.value
+ accounts.replaceChildren(new Option('选择企业',''))
+ plugins.replaceChildren(new Option('选择应用',''))
+ for(const c of cards.filter(c=>c.kind==='company')) accounts.add(new Option(companyLabel(c),c.id))
+ const names=new Map(library.map(x=>[x.id,x.name]))
+ for(const [id,name] of names)plugins.add(new Option(name,id))
+ accounts.value=selected
+ plugins.value=app
+ $('versions').replaceChildren()
+ for(const x of library)put($('versions'),'p',x.name+'　v'+x.version+'　·　'+x.id)
+ $('grantRows').replaceChildren()
+ for(const g of data.grants){
+  const c=cards.find(c=>c.id===g.account)
+  const tr=put($('grantRows'),'tr','')
+  const state=g.expires<0?'已撤销':g.expires===0?'长期有效':(g.expires<=Date.now()/1000?'已过期 · ':'有效至 ')+date(g.expires)
+  for(const v of [c?companyLabel(c):'账户已移除',names.get(g.plugin)||g.plugin,state,date(g.changed)])put(tr,'td',v)
+  const actions=put(tr,'td','')
+  if(c){
+   btn(actions,'调整期限',()=>{accounts.value=c.id;plugins.value=g.plugin;$('grantDays').focus()})
+   if(g.expires>=0)btn(actions,'撤销',()=>changeGrant(c.id,g.plugin,-1))
+  }
+ }
+ if(!data.grants.length)put($('grantRows'),'tr','暂无授权记录')
+}
+async function changeGrant(id,plugin,days){
+ const company=cards.find(c=>c.id===id),item=library.find(x=>x.id===plugin)
+ if(!company||!item)throw Error('请选择企业和应用')
+ const action=days<0?'撤销下载权限':days===0?'设置长期下载权限':'从现在起授权 '+days+' 天'
+ if(!confirm(companyLabel(company)+' · '+item.name+'，确认'+action+'？'))return
+ await api('app_grant',{id,plugin,days})
+ $('opsStatus').textContent='已更新 '+companyLabel(company)+' 的下载权限'
+ await refreshApps()
+}
+$('openOps').onclick=async()=>{
+ $('opsPanel').hidden=!$('opsPanel').hidden
+ $('openOps').textContent=$('opsPanel').hidden?'管理应用':'收起'
+ if(!$('opsPanel').hidden)await refreshApps()
+}
+$('refreshApps').onclick=refreshApps
+$('applyGrant').onclick=()=>changeGrant($('grantCompany').value,$('grantPlugin').value,Number($('grantDays').value))
+$('publishApp').onclick=async()=>{
+ const file=$('appFile').files[0]
+ if(!file||file.size>4194304||!file.name.endsWith('.enplugin'))throw Error('请选择不超过 4 MB 的 .enplugin 文件')
+ if(!confirm('确认发布 '+file.name+'？已授权企业将可下载此版本。'))return
+ $('publishApp').disabled=true
+ try{
+  const r=await fetch('/manage/publish',{method:'POST',headers:{'X-Admin':session,'Content-Type':'application/octet-stream'},body:file})
+  if(!r.ok)throw Error((await r.json()).detail||'发布失败')
+  $('opsStatus').textContent='已发布 '+file.name
+  $('appFile').value=''
+  await refreshApps()
+ }finally{$('publishApp').disabled=false}
 }
 </script></html>

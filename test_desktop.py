@@ -102,6 +102,28 @@ class BridgeTests(unittest.TestCase):
             }],
         }
 
+    def test_desktop_batch_charges_once(self):
+        from sb_migrate import web, yingdao
+        sources = [f"app{i}" for i in range(45)]
+        def preview(data):
+            web.plans[data["src"]] = dict(source=data["src"], users=data["users"],
+                                           check={"name":data["src"]})
+            return {"plan": data["src"]}
+        def submit(data):
+            web.plans.pop(data["plan"])
+            return [dict(name=data["src"],ok=True)]
+        with patch.object(web,"preflight",side_effect=preview), patch.object(web,"submit",side_effect=submit), \
+                patch.object(bridge,"_server_post") as post, patch.object(yingdao,"CLIENT_AUTHORIZATION","test"):
+            batch=bridge.desktop_dispatch("/preflight",dict(sources=sources,users=["alice","bob"]))
+            post.assert_not_called()
+            payload=dict(plan=batch["plan"],confirmed=True)
+            rows=bridge.desktop_dispatch("/submit",payload)
+            self.assertEqual([row["name"] for row in rows],sources)
+            with self.assertRaises(ValueError):
+                bridge.desktop_dispatch("/submit",payload)
+            post.assert_called_once()
+            self.assertEqual(post.call_args.args[0],"/migration/usage")
+
     def test_preflight_and_submit_upload_the_same_archive(self):
         stream, summary = packaging.build_archive(self.app, TEST_UUID)
         stream.close()

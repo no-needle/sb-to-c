@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>恩零 N⁰ · 账户中心</title><link rel="stylesheet" href="/site.css"><style>
+body:has(#auth:not([hidden])){
+  height:100vh;height:100dvh;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr)
+}
+body:has(#auth:not([hidden])) main{overflow:hidden}
+#auth{height:100%;padding-block:clamp(12px,5vh,56px);grid-template-rows:minmax(0,1fr)}
+#auth .board{
+  max-height:100%;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;
+  scrollbar-width:thin;scrollbar-color:#bac9e7 transparent;scroll-padding-block:20px
+}
+#kindRow{margin-top:0}
+@media(max-width:900px){
+  #auth{grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr);gap:14px;padding-block:16px}
+  #auth .board{justify-self:center}
+  #auth>div:first-child{text-align:center}
+  #auth small,#auth>div:first-child p:not(#hint){display:none}
+  #auth h1{font-size:26px;margin:0}
+  #hint{font-size:14px;margin:5px 0 0}
+}
+@media(max-height:500px){
+  #auth{grid-template-columns:100%;grid-template-rows:minmax(0,1fr);padding-block:10px}
+  #auth>div:first-child{display:none}
+  #auth .board{justify-self:center}
+}
+
+body:has(#auth:not([hidden])) main{background:radial-gradient(ellipse at 12% 32%,#eaf2ff,transparent 60%),#f8faff}
+#auth .intro{align-self:center}
+#auth h1{font-size:clamp(34px,3.6vw,48px);letter-spacing:-1px;margin:18px 0 24px}
+#auth .intro em{display:block;color:#245bec}
+.intro small:before{content:'';display:inline-block;width:26px;height:2px;background:currentColor;vertical-align:middle;margin-right:10px}
+.intro p{max-width:440px;line-height:1.9}
+.promise{border-top:1px solid #cddcf3;padding-top:20px;margin-top:26px}
+.promise b{display:block;color:#12294e;font-size:18px}
+#auth .board{align-self:center;padding:clamp(20px,2.5vw,34px);box-shadow:0 16px 52px #183f8410}
+#auth h2{font-size:24px;margin:0}
+#hint{margin:6px 0 18px;line-height:1.6}
+#send,#switch{width:100%;margin-top:12px}
+#send{padding:10px}
+#rulesLink{font-size:14px;color:#425b80}
+#rulesLink:hover{text-decoration:underline}
+#rules p{font-size:15px}
+#center .guide{padding:24px;background:#eef4ff;border-radius:16px;margin-bottom:32px}
+.guide h3{margin:0}
+.guide .actions{margin-top:16px}
+@media(max-width:900px){
+ #auth .intro{display:none}
+ #auth{grid-template-rows:minmax(0,1fr)}
+ #auth .board{max-width:520px}
+}
+@media(max-width:600px){
+ #rulesLink,nav a{font-size:13px}
+ nav{gap:10px}
+ #auth h2{font-size:21px}
+}
+.compactPromise{display:none}
+@media(max-width:900px),(max-height:600px){
+ .compactPromise{display:block;font-size:13px;color:#245bec;margin:8px 0}
+ #auth .intro{display:none}
+ #auth{grid-template-columns:100%;grid-template-rows:minmax(0,1fr)}
+ #auth .board{justify-self:center}
+}
+.release-row{display:flex;align-items:center;gap:12px;padding:16px 0;border-top:1px solid #e1e7f0;flex-wrap:wrap}
+.release-row div{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}
+.release-row small{display:block;color:#53627a;margin-top:5px}
+.release-row select{width:auto;max-width:100%;padding:9px;border:1px solid #dce3ef;border-radius:8px;background:white}
+.release-row .btn{background:#315bff;color:white;padding:10px 16px}
+#myApps [hidden]{display:none!important}#myApps{margin:28px 0 42px;scroll-margin-top:85px}
+.executor{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;padding:26px;margin:18px 0 28px;border:1px solid #dbe5ff;border-radius:18px;background:linear-gradient(110deg,#eff4ff,#fafcff)}
+.executor h3{margin:6px 0}.executor p{margin:6px 0 12px}.executor summary{cursor:pointer;color:#315bff}
+.executor code{overflow-wrap:anywhere;font-size:12px}.executor .btn{background:#315bff;color:white}
+#appSearch{width:min(100%,360px);margin:8px 0 16px}
+@media(max-width:700px){.executor{grid-template-columns:1fr;padding:18px;gap:14px}}
+</style></head><body>
+<header><nav><a class="logo" href="/"><span class="mark" aria-hidden="true">N⁰</span>恩零</a><a href="/solutions">行业方案</a><button id="rulesLink" type="button" aria-haspopup="dialog">迁移工具规则</button><button id="logout" hidden>退出登录</button></nav></header>
+<main>
+<section class="split" id="auth" hidden>
+<div class="intro"><small>恩零 · 企业智能自动化</small>
+<h1>把重复工作交给 AI<em>把时间留给创造</em></h1>
+<p id="example"></p>
+<p class="promise"><b>先用真实业务试跑，验证后再付费</b>
+一起核对节省的工时、处理速度和出错情况。方案设计、开发、私有化部署和后续维护都由恩零团队负责，您无需另招开发人员。</p>
+<a href="/solutions"><em>看看同行如何应用 AI →</em></a></div>
+<div class="board"><h2 id="title"></h2><p class="compactPromise">团队负责开发与私有化部署，先验证效果再付费。</p><p id="hint"></p><form id="form">
+<label id="kindRow">注册类型<select id="kind"><option value="personal">个人用户</option><option value="company" selected>企业用户</option></select></label><label>登录账号<input id="name" required minlength="4" maxlength="32" pattern="[a-zA-Z0-9_]{4,32}" autocomplete="username" placeholder="4–32 位字母、数字或下划线"></label>
+<fieldset id="emailFields" hidden disabled style="border:0;padding:0;margin:0;min-width:0">
+<label>注册邮箱<input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="请输入常用邮箱"></label>
+<label for="emailCode">邮箱验证码</label>
+<div style="display:flex;gap:8px"><input id="emailCode" name="email_code" autocomplete="one-time-code" inputmode="numeric" required pattern="[0-9]{6}" maxlength="6" placeholder="6 位验证码" style="min-width:0">
+<button type="button" id="sendCode" class="btn" style="margin:0;white-space:nowrap;padding:8px 12px">发送验证码</button></div>
+<p role="status" id="mailStatus" style="font-size:13px"></p></fieldset>
+<label>密码<input id="pass" required minlength="10" maxlength="128" type="password" placeholder="至少 10 位，请使用独立密码"></label>
+<fieldset id="company" hidden disabled style="margin:0;padding:0;border:0">
+<label>企业全称<input name="company" autocomplete="organization" required minlength="2" maxlength="120"></label>
+<label>所在行业<input name="industry" required maxlength="60" placeholder="例如，服装电商"></label>
+<label>团队规模<select name="size" required><option value="">请选择</option><option>1–10人</option><option>11–50人</option><option>51–200人</option><option>201–500人</option><option>500人以上</option></select></label>
+<label>联系人<input name="person" required maxlength="40" autocomplete="name"></label>
+<label>职务<input name="role" required maxlength="60" autocomplete="organization-title"></label>
+<label>联系电话（必填）<input name="contact" type="tel" autocomplete="tel" required maxlength="30" pattern="\+?[0-9](?:[ \-]?[0-9]){6,14}" placeholder="请输入手机号或座机号码" title="请输入 7 至 15 位电话号码，可含区号、空格或短横线"></label>
+<label>最想省下哪项重复工作？<textarea name="need" required minlength="4" maxlength="600" placeholder="例如，3 名运营每天花 2 小时核对各店库存，希望只处理差异项"></textarea></label>
+<label>合作意向<select name="intent" required><option value="">请选择</option><option>仅体验工具</option><option>了解定制方案</option><option>预约产品演示</option><option>近期计划采购</option></select></label>
+<label><input type="checkbox" required id="consent"> 同意本站保存上述资料，用于账号管理与需求评估。</label>
+<label><input type="checkbox" id="allow"> 同意恩零团队就本次需求联系我（可选）</label>
+</fieldset>
+<button class="primary btn" id="send"></button><button type="button" id="switch"></button></form>
+<p id="err" role="alert"></p></div></section>
+<section id="center" hidden>
+<small id="kindLabel"></small><h2 id="username"></h2>
+<div class="guide"><h3>找到适合您业务的自动化方案</h3>
+<p>从客服、运营或财务的日常工作中选一个场景，看看 AI 能接手哪些步骤，哪些决定仍由团队把关。</p>
+<div class="actions"><a class="btn primary" href="/solutions">查看行业方案</a><a class="btn" href="/#contact">预约需求评估</a></div></div>
+<div id="myApps" hidden><h2>应用中心</h2>
+<div class="executor"><div><small>WINDOWS · 企业设备</small><h3>恩零桌面执行器</h3>
+<p>在桌面绑定企业设备，查看任务状态和运行记录。收起到系统托盘后仍可接单，空闲时自动检查签名更新。</p>
+<details><summary>安装与升级说明</summary>
+<p id="installGuide">解压后运行 Install-Enling.cmd，再运行 Start-Enling.cmd，在绑定窗口填写调度地址、设备编号和管理员提供的两项密钥。首次安装需要联网及 Python 3.12 或 winget。</p>
+<p>企业管理员发布签名升级包后，客户端会在空闲时验证版本并自动重启。首次从命令行版升级需退出后覆盖安装。内置业务脚本仍需完整客户端。</p>
+<code id="executorHash"></code></details></div>
+<div><a id="executorDownload" class="btn" hidden href="/account/executor">下载执行器</a><span id="executorStatus" role="status">正在检查发行包…</span></div></div>
+<h3>我的应用</h3>
+<p>选择版本并下载安装包，在企业后台打开「应用管理 → 应用市场」，上传后选择设备安装。</p>
+<input id="appSearch" type="search" aria-label="搜索已授权应用" placeholder="搜索应用名称或编号" hidden>
+<div id="appPackages" aria-live="polite"></div></div>
+<h3>免费工具 · 应用迁移助手</h3>
+<div class="split">
+<div class="balance"><b>可用迁移机会</b><h1 id="balance"></h1><p>按请求计次，单次不限应用个数。</p>
+<div class="actions"><button class="btn" id="give">转让机会</button><a class="btn" href="/tools">下载客户端</a></div></div>
+<div><h3>邀请好友</h3><p id="invited"></p><p>好友注册为企业，双方各得 10 次。注册为个人，双方各得 1 次。注册奖励不叠加。</p>
+<button class="btn primary" id="generateInvite">生成邀请链接</button>
+<div id="shareBox" hidden><label>专属邀请链接<input readonly id="inviteLink"></label>
+<button class="btn primary" id="copy">复制邀请链接</button></div>
+<p id="shareStatus" role="status"></p></div></div>
+<div class="line"><h3>机会明细</h3><button id="refresh">刷新余额</button></div>
+<p>最近 100 条记录，历史余额已保留。发送请求后即计次，执行失败不退回。</p>
+<div id="history"></div></section>
+<dialog id="rules" aria-labelledby="rulesTitle"><h2 id="rulesTitle">应用迁移助手使用规则</h2>
+<p><b>注册赠送</b><br>个人注册赠 1 次迁移机会，企业注册赠 10 次。每台设备限绑定一个免费账号。</p>
+<p><b>邀请好友</b><br>邀请企业注册，双方各得 10 次。邀请个人注册，双方各得 1 次。以受邀人的注册类型为准，奖励一次性发放，不与注册赠送叠加。</p>
+<p><b>使用与转让</b><br>在桌面客户端发送一次迁移请求扣 1 次，单次不限应用个数，执行失败不退回。剩余机会可转让给其他已注册用户。</p>
+<form method="dialog"><button class="btn primary">知道了</button><a href="/tools">查看免费工具</a></form></dialog>
+<dialog id="transfer"><h2>转让迁移机会</h2><form id="sendForm">
+<label>接收方的恩零账号<input id="recipient" required pattern="[a-zA-Z0-9_]{4,32}" autocomplete="off"></label>
+<label>转让次数<input type="number" min="1" step="1" required id="amount"></label>
+<label>用登录密码确认<input type="password" id="password" required autocomplete="current-password"></label>
+<p>到账后无法自行撤销，请核对接收账号。</p>
+<button type="button" id="cancel" class="btn">取消</button><button class="btn primary" id="confirm">确认转让</button>
+<p id="error" role="alert"></p></form></dialog>
+<p role="status" id="message"></p>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const invite=new URLSearchParams(location.search).get('invite')||''
+let signup=location.pathname==='/register', ticket
+async function post(path,data={}){
+ const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+ if(r.status===401){location.replace('/signin');throw Error('请重新登录')}
+ if(!r.headers.get('content-type')?.includes('application/json'))throw Error('请求未完成，请检查网络和余额')
+ const body=await r.json()
+ if(!r.ok)throw Error(body.detail||'请稍后重试')
+ return body
+}
+let countdown
+$('email').oninput=()=>{$('emailCode').value='';$('mailStatus').textContent=''}
+$('sendCode').onclick=async()=>{
+ const button=$('sendCode'),email=$('email')
+ if(!email.reportValidity())return
+ button.disabled=true
+ $('mailStatus').textContent='正在发送…'
+ const address=email.value.trim()
+ try{
+  await post('/trial/send-code',{email:address})
+  $('mailStatus').textContent='验证码已发送至 '+address+'，5 分钟内有效。'
+  let seconds=60
+  button.textContent='60 秒后重发'
+  countdown=setInterval(()=>{
+   seconds--
+   button.textContent=seconds+' 秒后重发'
+   if(!seconds){clearInterval(countdown);button.disabled=false;button.textContent='重新发送'}
+  },1000)
+ }catch(err){button.disabled=false;$('mailStatus').textContent=err.message}
+}
+const authBoard=document.querySelector('#auth .board')
+document.addEventListener('wheel',event=>{
+ if($('rules').open||$('auth').hidden||event.ctrlKey||authBoard.contains(event.target)||!event.deltaY)return
+ authBoard.scrollTop+=event.deltaY*([1,16,authBoard.clientHeight][event.deltaMode]||1)
+})
+function mode(){
+ authBoard.scrollTop=0
+ $('auth').hidden=false
+ $('kindRow').hidden=!signup
+ $('emailFields').disabled=$('emailFields').hidden=!signup
+ const company=signup&&$('kind').value==='company'
+ $('company').hidden=$('company').disabled=!company
+ $('title').textContent=signup?(company?'注册并获取行业解决方案':'创建个人账号'):'欢迎回来'
+ document.title=$('title').textContent+' · 恩零'
+ $('example').textContent=signup?'退换货高峰，AI 可以全天候接待顾客、核对订单和售后条件，把特殊情况交给客服。团队少翻几个系统，顾客也少等一次回复。':'每天开店前，系统自动汇总各店订单、库存和退款记录。AI 标出异常并整理原因，运营一早就知道哪些问题值得优先处理。'
+ $('hint').textContent=signup?(invite?'您正通过好友邀请注册。':'')+(company?'告诉我们您的行业和业务难题。勾选同意联系后，恩零团队会与您一起评估适合试跑的流程。':'注册后可浏览行业方案、使用免费工具。需要团队评估业务流程，请选择企业用户。'):'登录恩零账号，查看行业方案、预约需求评估或管理免费工具。'
+ $('pass').placeholder=signup?'至少 10 位，请使用独立密码':'请输入密码'
+ $('pass').autocomplete=signup?'new-password':'current-password'
+ $('send').textContent=signup?(company?'注册并提交需求':'注册并查看行业方案'):'登录恩零'
+ $('switch').textContent=signup?'已有账号？登录':'还没有账号？免费注册'
+ $('err').textContent=''
+}
+$('rulesLink').onclick=()=>$('rules').showModal()
+$('kind').onchange=mode
+$('switch').onclick=()=>{signup=!signup;history.replaceState(null,'',(signup?'/register':'/signin')+location.search);mode()}
+$('form').onsubmit=async e=>{
+ e.preventDefault()
+ $('send').disabled=true
+ try{
+  const data={...Object.fromEntries(new FormData(e.target)),kind:$('kind').value,consent:$('consent').checked,allow_contact:$('allow').checked,name:$('name').value.trim(),password:$('pass').value,invite:signup?invite:''}
+  const user=await post(signup?'/trial/register':'/trial/login',data)
+  if(!user.active||user.expiry&&user.expiry<=user.now)throw Error('账号已停用或到期')
+  location.replace('/account')
+ }catch(err){$('err').textContent=err.message}finally{$('send').disabled=false}
+}
+async function loadExecutor(){
+ try{
+  const response=await fetch('/account/executor/info',{cache:'no-store'})
+  if(!response.ok)throw Error()
+  const info=await response.json()
+  $('executorHash').textContent='SHA-256 '+info.sha256
+  if(info.installer){
+   $('installGuide').textContent='双击 Enling-Setup.exe，选择安装并打开执行器，按提示绑定企业设备。适用于 Windows x64，已包含 Python 和插件运行依赖，无需另行安装。'
+  }
+  const size=info.size>=1048576?(info.size/1048576).toFixed(1)+' MB':Math.ceil(info.size/1024)+' KB'
+  $('executorDownload').textContent=(info.installer?'下载 Windows 安装器':'下载 ZIP 版')+' · '+size
+  $('executorDownload').hidden=false
+  $('executorStatus').textContent=''
+ }catch{
+  $('executorDownload').hidden=true
+  $('executorStatus').textContent='发行包暂不可用'
+ }
+}
+async function loadPackages(){
+ loadExecutor()
+ const list=$('appPackages')
+ $('myApps').hidden=false
+ list.textContent='正在查询企业授权…'
+ try{
+  const response=await fetch('/account/apps',{cache:'no-store'})
+  if(!response.ok)throw Error()
+  const items=await response.json()
+  list.replaceChildren()
+  if(!items.length)list.textContent='暂无授权应用。您可以先预约需求评估，和团队确认试跑方案。'
+  // 授权按应用发放，同一应用的历史包只在版本选择器中出现。旧授权也保留独立下载校验。
+  const groups=new Map()
+  for(const item of items){
+   if(!/^[a-f0-9]{64}$/.test(item.sha))continue
+   if(!groups.has(item.id))groups.set(item.id,[])
+   groups.get(item.id).push(item)
+  }
+  const search=$('appSearch')
+  search.hidden=!groups.size
+  const empty=document.createElement('p')
+  empty.textContent='没有匹配的应用'
+  empty.hidden=true
+  const entries=[]
+  for(const versions of groups.values()){
+   versions.sort((a,b)=>b.version.localeCompare(a.version,'en',{numeric:true}))
+   const row=document.createElement('div'),info=document.createElement('div')
+   const name=document.createElement('strong'),expiry=document.createElement('small')
+   const select=document.createElement('select'),link=document.createElement('a')
+   row.className='release-row'
+   link.className='btn'
+   link.textContent='下载安装包'
+   select.setAttribute('aria-label',versions[0].name+' 下载版本')
+   for(const item of versions)select.add(new Option('v'+item.version,item.sha))
+   // 切换历史版本时同步名称和下载摘要，避免链接仍指向首个版本。
+   select.onchange=()=>{
+    const item=versions[select.selectedIndex]
+    name.textContent=item.name
+    link.href='/account/apps/'+item.sha
+    expiry.textContent=item.expires==null?'企业授权':item.expires?'下载有效至 '+new Date(item.expires*1000).toLocaleString('zh-CN'):'长期授权'
+   }
+   select.onchange()
+   info.append(name,expiry)
+   row.append(info,select,link)
+   entries.push({row,text:versions.map(v=>v.name+' '+v.id).join(' ').toLowerCase()})
+   list.append(row)
+  }
+  list.append(empty)
+  search.oninput=()=>{
+   const q=search.value.trim().toLowerCase()
+   for(const item of entries)item.row.hidden=!item.text.includes(q)
+   empty.hidden=!entries.length||entries.some(item=>!item.row.hidden)
+  }
+  search.oninput()
+ }catch{list.textContent='暂时无法加载应用，请稍后刷新。'}
+}
+async function load(){
+ const user=await post('/account/me')
+ $('logout').hidden=$('center').hidden=false
+ $('kindLabel').textContent=user.kind==='company'?'企业账户':'个人账户'
+ $('username').textContent=user.name
+ if(user.kind==='company')loadPackages()
+ $('balance').textContent=user.remaining==null?'按期限使用':user.remaining+' 次'
+ $('give').disabled=!user.remaining
+ $('amount').max=user.remaining||0
+ $('invited').textContent='已邀请 '+user.invited+' 位用户注册'
+ if(!user.kind && user.expiry)$('balance').nextElementSibling.textContent='旧版试用有效至 '+new Date(user.expiry*1000).toLocaleDateString()+'，期间不扣奖励次数。'
+ $('generateInvite').onclick=()=>{
+  if(!user.invite){$('shareStatus').textContent='暂未获取邀请码，请重新登录。';return}
+  const url=new URL('/register',location.origin)
+  url.searchParams.set('invite',user.invite)
+  $('inviteLink').value=url.href
+  $('shareBox').hidden=false
+  $('generateInvite').hidden=true
+  $('shareStatus').textContent=['localhost','127.0.0.1'].includes(location.hostname)?
+   '本机链接仅用于本地测试。邀请他人请登录 nling.ciyuantc.com 的账户中心生成公网链接。':'链接已生成，可重复分享。'
+  $('inviteLink').select()
+ }
+ $('history').replaceChildren()
+ for(const entry of user.history){
+  const row=document.createElement('div')
+  row.className='ledger'
+  for(const value of [new Date(entry.stamp).toLocaleString('zh-CN'),entry.reason+(entry.peer?' · '+entry.peer:''),(entry.delta>0?'+':'')+entry.delta+' 次']){
+   const el=document.createElement('span');el.textContent=value;row.append(el)
+  }
+  $('history').append(row)
+ }
+ if(!user.history.length)$('history').textContent='暂无记录'
+}
+$('give').onclick=()=>{
+ ticket=crypto.randomUUID().replaceAll('-','')
+ $('sendForm').reset();$('error').textContent='';$('transfer').showModal()
+}
+$('cancel').onclick=()=>$('transfer').close()
+$('transfer').onclose=()=>$('password').value=''
+$('sendForm').onsubmit=async e=>{
+ e.preventDefault()
+ const recipient=$('recipient').value.trim(),amount=$('amount').valueAsNumber
+ if(!window.confirm('确认向 '+recipient+' 转让 '+amount+' 次迁移机会？'))return
+ $('confirm').disabled=true
+ try{
+  await post('/account/transfer',{ticket,recipient,amount,password:$('password').value})
+  $('transfer').close()
+  alert('已成功转让 '+amount+' 次迁移机会')
+  await load()
+ }catch(e){$('error').textContent=e.message}finally{$('confirm').disabled=false}
+}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('inviteLink').value);$('copy').textContent='已复制'}catch{$('inviteLink').select();$('shareStatus').textContent='链接已选中，请手动复制。'}}
+$('logout').onclick=async()=>{await post('/account/logout');location.replace('/')}
+$('refresh').onclick=()=>load().catch(e=>$('message').textContent=e.message)
+if(location.pathname==='/account')$('refresh').onclick();else mode()
+</script></body></html>

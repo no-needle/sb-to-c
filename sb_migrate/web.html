@@ -133,6 +133,8 @@ const icon=(k,s=17)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill
 document.querySelectorAll('[data-i]').forEach(e=>e.outerHTML=icon(e.dataset.i,e.closest('h2')?20:17))
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const modal=$('modal'),query=$('query'),account=$('account')
+const selectedApps=new Set()
+let desktopMode=false
 let items=[],historyRows=[],src='',page=1,busy=false
 async function api(action,data={}){
  const r=await fetch('/'+action,{method:'POST',headers:{'X-Session':'__TOKEN__'},body:JSON.stringify(data)})
@@ -168,6 +170,10 @@ const titleFor=id=>book.get(id)?esc(book.get(id))+'<small>'+esc(id)+'</small>':e
 function config(){
  const a=find(src)
  $('source').innerHTML=a?label(a):icon('apps')+'请从应用列表选择源应用'
+ if(desktopMode){
+  $('source').textContent=selectedApps.size?'已选 '+selectedApps.size+' 个应用 · 每批 1 次':'点击列表多选应用，可跨页选择'
+  $('source').title=items.filter(a=>selectedApps.has(a.key)).map(a=>a.name).join('\n')
+ }
  $('source').classList.toggle('chosen',!!a)
  const n=recipients.length
  $('total').textContent=n?'已选 '+n+' 个':''
@@ -225,7 +231,7 @@ function openBook(pick,selected=new Set(recipients.map(r=>r.user))){
  if(serverMode){
   $('readClient').hidden=true
   const hint=document.querySelector('#content .directory-book>small')
-  if(hint)hint.textContent=pick?'接收人账号和影刀密码由你添加，密码保存在服务器；请在迁移中枢授权下勾选账号。':'添加、编辑接收人并设置影刀密码；账号随当前密钥使用，密码只保存在服务器。'
+  if(hint)hint.textContent=pick?'接收人账号和影刀密码由你添加，密码保存在服务器；请在迁移中枢授权下勾选账号。':'添加、编辑接收人并设置影刀密码；账号随当前账号使用，密码只保存在服务器。'
  }
  function edit(user='',existing=false){
   const back=()=>openBook(pick,selected)
@@ -314,7 +320,7 @@ function openBook(pick,selected=new Set(recipients.map(r=>r.user))){
    row.querySelector('button').onclick=()=>edit(id,saved)
    row.lastChild.hidden=!saved
    row.lastChild.onclick=()=>{
-    const msg=serverMode?'将从当前密钥移除该接收人；若其他密钥没有使用该账号，服务器密码也会删除。不删除影刀应用。':'一并清除保存的账号、密码和备注，不删除影刀应用。'
+    const msg=serverMode?'将从当前账号移除该接收人；若其他账号没有使用该账号，服务器密码也会删除。不删除影刀应用。':'一并清除保存的账号、密码和备注，不删除影刀应用。'
     show('删除已保存账号',esc(id)+'\n'+msg,'删除',async()=>{
      book=new Map(Object.entries(await api('recipient',{op:'delete',user:id})))
      selected.delete(id);recipients=recipients.filter(r=>r.user!==id);config();openBook(pick,selected)
@@ -331,7 +337,7 @@ function draw(){
  const rows=items.filter(a=>(!account.value||account.value===a.account)&&(a.name+' '+a.uuid).toLowerCase().includes(query.value.trim().toLowerCase()))
  const pages=Math.ceil(rows.length/7)||1;page=Math.min(page,pages)
  $('count').textContent=items.length
- $('list').innerHTML=rows.slice((page-1)*7,page*7).map(a=>'<div tabindex="0" class="line app '+(src===a.key?'selected':'')+'" data-index="'+items.indexOf(a)+'"><div class="radio"></div>'+label(a)+'<div>'+a.flows+'</div><div>'+a.extensions+'</div><div class="date">'+a.modified+'</div><button class="blue">详情</button></div>').join('')||'<div class="empty">'+(items.length?'没有匹配的应用，请调整筛选条件':'未发现应用，请先同步到本机或添加应用目录')+'</div>'
+ $('list').innerHTML=rows.slice((page-1)*7,page*7).map(a=>'<div tabindex="0" class="line app '+((desktopMode?selectedApps.has(a.key):src===a.key)?'selected':'')+'" data-index="'+items.indexOf(a)+'"><div class="radio"></div>'+label(a)+'<div>'+a.flows+'</div><div>'+a.extensions+'</div><div class="date">'+a.modified+'</div><button class="blue">详情</button></div>').join('')||'<div class="empty">'+(items.length?'没有匹配的应用，请调整筛选条件':'未发现应用，请先同步到本机或添加应用目录')+'</div>'
  $('pager').innerHTML='<span style="margin-right:auto">共 '+rows.length+' 个应用</span>'
  const first=Math.max(1,Math.min(page-2,pages-4))
  for(const n of ['left',...Array.from({length:Math.min(5,pages)},(_,i)=>first+i),'right']){
@@ -346,11 +352,16 @@ $('list').onclick=async e=>{
  const a=items[row.dataset.index]
  if(e.target.closest('button')){try{show('应用详情',esc(await api('detail',{key:a.key})))}catch(e){fail(e)}return}
  if(a.flag)return show('无法选择','请使用未加密的开发版应用。')
- src=a.key;config();draw()
+ if(desktopMode){
+  if(selectedApps.has(a.key))selectedApps.delete(a.key);else selectedApps.add(a.key)
+  src=[...selectedApps][0]||''
+ }else src=a.key
+ config();draw()
 }
 function reset(){query.value=account.value='';page=1;draw();config()}
 query.oninput=account.onchange=()=>{page=1;draw()}
 function populate(data){
+ if(data.mode)desktopMode=data.mode==='desktop'
  if(typeof data.mode==='string')serverMode=data.mode==='server'
  if(data.accounts)credentialStore=!!data.credentialStore
  if(data.accounts){
@@ -359,6 +370,11 @@ function populate(data){
   recipients=recipients.filter(r=>book.has(r.user))
  }
  items=data.items
+ if(desktopMode){
+  const valid=new Set(items.filter(x=>!x.flag).map(x=>x.key))
+  for(const key of selectedApps)if(!valid.has(key))selectedApps.delete(key)
+  src=[...selectedApps][0]||''
+ }
  if(!find(src))src=''
  const old=account.value
  account.replaceChildren(new Option('全部账号',''),...Array.from(new Set(items.map(a=>a.account)),u=>new Option(u,u)))
@@ -399,12 +415,24 @@ $('start').onclick=async()=>{
  $('start').disabled=true
  $('start').textContent=serverMode?'正在检查并生成服务器归档…':'正在检查依赖和打包…'
  try{
+  if(desktopMode){
+   const batch=await api('preflight',{...data,sources:[...selectedApps]})
+   const summary=batch.checks.map(c=>'<details><summary>'+esc(c.name)+(c.errors.length||!c.available?' · 未通过':' · 已通过')+'</summary>'+review(c)+'</details>').join('')
+   if(!batch.plan)return show('请处理未通过检查的应用',summary)
+   return show('确认发送迁移请求',batch.checks.length+' 个应用，发送至 '+data.users.length+' 个账号。本次请求扣 1 次机会，提交后即使执行失败也不退回。'+summary,'确认发送 · 1 次',async()=>{
+    $('content').textContent='正在处理本批应用，请保持窗口开启。'
+    const rows=await api('submit',{plan:batch.plan,confirmed:true}).finally(()=>window.dispatchEvent(new Event('migration-finished')))
+    historyRows=[...rows].reverse().concat(historyRows).slice(0,50)
+    selectedApps.clear();src='';draw();config()
+    show('批量迁移结果',esc(rows.map(r=>r.name+' · '+r.user+' · '+r.message).join('\n')))
+   })
+  }
   const check=await api('preflight',data)
   const text=review(check)
   if(!check.available||check.errors.length)return show('迁移前检查',text)
   show(serverMode?'确认提交到迁移中枢（'+data.users.length+' 个账号）':'确认迁移到 '+data.users.length+' 个云端账号',text,'确认提交',async()=>{
    $('content').textContent=serverMode?'正在上传归档到迁移中枢，由服务器执行迁移，请保持页面开启。':'正在提交并验证云端应用，请保持页面开启。'
-   const rows=await api('submit',{...data,plan:check.plan,confirmed:true})
+   const rows=await api('submit',{...data,plan:check.plan,confirmed:true}).finally(()=>window.dispatchEvent(new Event('migration-finished')))
    historyRows=[...rows].reverse().concat(historyRows).slice(0,50)
    recipients=recipients.filter(r=>!rows.some(x=>x.ok&&x.user===r.user))
    config()
@@ -414,7 +442,7 @@ $('start').onclick=async()=>{
 }
 $('help').onclick=()=>{
  const localText='选择源应用，在「选择目标账号」中勾选接收人。请先在账号管理中为接收人保存影刀密码；也可使用「从影刀选择」添加客户端已记住的账号，但仍需编辑接收人填写云端授权密码。右侧「登录影刀」「核对当前账号」只核对官方客户端登录身份，不会读取其中的密码。\n\n点击「迁移前检查」核对流程、扩展、元素库和接收人。确认提交后，内置客户端会登录每个目标账号，确认其为个人版，再上传流程包和清单并回查目标应用。非个人账号、身份不一致、缺少密码或缺少签名工具时不会上传；签名应用会用本机影刀官方运行时为临时副本重签。\n\n检查只生成临时副本，不改写源应用；提交前可随时取消。'
- const serverText='选择源应用，在「选择目标账号」中勾选接收人。可以在「账号管理」添加、编辑接收人并设置影刀密码；账号随当前密钥使用，密码只发送并保存在服务器的 Windows 凭据管理器，客户端不保存。本机「从影刀选择」「登录影刀」「核对当前账号」不适用于中枢迁移。\n\n点击「迁移前检查」会在本机生成服务器提交归档并登记计划；确认提交后只把归档上传到迁移中枢，由服务器校验源应用、使用服务器上的影刀运行时重签临时副本、登录目标账号、上传流程包并回查目标应用。\n\n源应用不会在本地改写；目标账号密码不会保存在客户端。服务器未配置接收人的影刀密码，或未安装签名运行时，检查阶段会被拒绝。社区版或基础账号不能使用高级或自定义指令集，相关应用会被服务端拒绝。'
+ const serverText='选择源应用，在「选择目标账号」中勾选接收人。可以在「账号管理」添加、编辑接收人并设置影刀密码；账号随当前账号使用，密码只发送并保存在服务器的 Windows 凭据管理器，客户端不保存。本机「从影刀选择」「登录影刀」「核对当前账号」不适用于中枢迁移。\n\n点击「迁移前检查」会在本机生成服务器提交归档并登记计划；确认提交后只把归档上传到迁移中枢，由服务器校验源应用、使用服务器上的影刀运行时重签临时副本、登录目标账号、上传流程包并回查目标应用。\n\n源应用不会在本地改写；目标账号密码不会保存在客户端。服务器未配置接收人的影刀密码，或未安装签名运行时，检查阶段会被拒绝。社区版或基础账号不能使用高级或自定义指令集，相关应用会被服务端拒绝。'
  show('使用帮助',serverMode?serverText:localText)
 }
 function view(records){

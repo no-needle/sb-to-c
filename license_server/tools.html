@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>恩零 N⁰ · 应用迁移助手 · 免费工具</title><link rel="stylesheet" href="/site.css">
+<style>
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+main,.hero{display:flex;flex:1;flex-direction:column}
+.hero{border-bottom:0}
+.hero section{flex:1;min-height:auto}
+</style></head><body>
+<header><nav><a class="logo" href="/"><span class="mark" aria-hidden="true">N⁰</span>恩零</a><a href="/">官网首页</a><div class="authNav"><a href="/signin">登录</a><a class="btn primary" href="/register">免费注册</a></div>
+<script>
+fetch('/account/me',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).then(r=>{
+ if(r.ok)document.querySelector('.authNav').innerHTML='<a class="btn primary" href="/account">账户中心</a>'
+}).catch(()=>{})
+</script></nav></header>
+<main><div class="hero"><section class="split">
+<div><small>恩零免费工具 · Windows</small><h1>应用迁移助手</h1>
+<p>一次请求可以同时迁移多个应用。登录桌面端，勾选源应用和接收账号，检查无误后统一提交。</p>
+<div class="actions"><a class="btn primary" href="/download" download>下载 Windows 版</a><a class="btn" href="/account">管理迁移机会</a></div></div>
+<div class="board"><h3>每次请求使用 1 次机会</h3><p>不限制每次请求中的应用个数。迁移前检查不扣次。确认发送且服务端受理后扣 1 次，执行失败不退回，重新发送会再次扣次。</p>
+<h3>个人 1 次，企业 10 次</h3><p>通过邀请链接注册企业，双方各得 10 次。注册个人，双方各得 1 次。注册与受邀奖励不重复发放。</p>
+<a href="/register"><em>注册领取机会 ↗</em></a></div></section></div>
+</main>
+<script>if(location.search.includes('invite='))location.replace('/register'+location.search)</script></body></html>

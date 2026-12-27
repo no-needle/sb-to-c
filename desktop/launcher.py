@@ -24,7 +24,7 @@ class License:
         self.lock = threading.Lock()
         self.until = self.refresh = 0
         self.info = {}
-        self.message = "请输入官网领取或管理员发放的授权码"
+        self.message = "请使用官网账号登录"
         self.check(True)
 
     def request(self, data):
@@ -47,7 +47,7 @@ class License:
             if r.status >= 500 or r.status == 429:
                 raise ConnectionError()
             result = json.loads(raw)
-            if r.status == 403:
+            if r.status >= 400:
                 raise PermissionError(str(result.get("detail", "未授权")))
             self.key.verify(bytes.fromhex(result["signature"]), result["body"].encode())
             info = json.loads(result["body"])
@@ -57,7 +57,7 @@ class License:
         finally:
             conn.close()
 
-    def check(self, force=False, code=""):
+    def check(self, force=False, account=None):
         with self.lock:
             start = time.monotonic()
             if not force and start < min(self.refresh, self.until):
@@ -66,14 +66,14 @@ class License:
                 data = dict(
                     device=self.device, nonce=secrets.token_hex(24), version="1.0"
                 )
-                if code:
-                    data["key"] = code
+                if account:
+                    data.update(name=account["name"], password=account["password"])
                 else:
                     data["token"] = credentials.load(self.slot)
                     if not data["token"]:
                         return False
                 info = self.request(data)
-                if code:
+                if account:
                     credentials.save(self.slot, info.pop("token"))
                 self.until = start + min(1800, info["lease"] - info["now"])
                 self.refresh = start + 600
@@ -84,7 +84,7 @@ class License:
                 self.until = 0
             except (OSError, HTTPException):
                 self.message = "授权服务或本机凭据不可用"
-                if code:
+                if account:
                     return False
                 self.refresh = start + 60
             except Exception:
@@ -153,15 +153,16 @@ class Desktop(web.Handler):
             return self.send_error(403)
         if self.path == "/license":
             n = int(self.headers.get("Content-Length", 0))
-            if not 0 < n <= 1024:
+            if not 0 < n <= 4096:
                 return self.send_error(400)
             d = json.loads(self.rfile.read(n))
-            code = d.get("code", "").strip()
-            ok = lic.check(bool(code or d.get("force")), code)
+            account = d if "name" in d and "password" in d else None
+            ok = lic.check(bool(account or d.get("force")), account)
             result = dict(
                 ok=ok,
                 message=lic.message,
                 device=lic.device[:16].upper(),
+                site=SERVER,
                 info=lic.info if ok else {},
             )
             return self.send_body(json.dumps(result).encode(), "application/json")

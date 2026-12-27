@@ -1,0 +1,62 @@
+<section class="lead"><small>行业方案</small><h1>从一项每天都做的工作开始</h1><p>挑一个团队，查看系统如何处理日常任务，以及哪些判断仍由人来做。</p></section>
+<div class="tint"><section id="cases"><small>跨部门自动化</small><h2>从客服到财务，哪些工作可以交给恩零？</h2>
+<div class="tabs" id="industries"></div>
+<div class="split showcase"><article><h3 id="caseName"></h3><p id="caseText"></p><a href="/#contact" data-kind="需求评估"><em>用我的业务试一试 ↗</em></a></article>
+<div class="console"><div class="line"><b>执行记录</b><small>模拟演示</small></div><ol id="steps"></ol>
+<div class="line"><span id="handOff"></span><button id="play">重新演示 ↻</button></div></div></div>
+</section>
+</div>
+<section><small>从单点应用到跨部门协作</small><h2>一次退款，三个部门各有一件事</h2>
+<div class="triptych"><article><h3>客服确认诉求</h3><p>AI 归纳顾客的退货原因，核对订单和店铺规则。涉及额外赔付的申请，由客服主管确认。</p></article><article><h3>仓库核对实物</h3><p>系统匹配退货单与入库记录，列出数量不一致或尚未签收的包裹。仓管员核实差异。</p></article><article><h3>财务核对退款</h3><p>按约定账期核对退款金额与支付记录。财务人员查看差异清单，确认跨期退款或其他特殊情况。</p></article></div></section>
+<script>
+const get=id=>document.getElementById(id)
+const cases=[
+ ['智能客服','7×24 小时在线，退换货有人接','顾客深夜想换尺码，智能体可以先问清需求，按店铺政策说明换货条件和寄回步骤。接入订单系统后，还能查询售后进度。遇到退款争议，智能体整理沟通记录交给人工跟进，顾客不用从头再讲一遍。','全天候解答售前与售后问题','引导退换货，跟进处理进度','汇总特殊诉求，转交人工'],
+
+ ['电商','多平台商品上架','运营整理一份商品资料，恩零按各店铺的要求填写信息、上传素材并汇总上架结果。新品集中发布时，团队只需重点跟进异常商品。','整理商品信息与素材','按平台和店铺发布商品','汇总上架结果'],
+ ['内容运营','达人合作交付核验','恩零把达人的合作视频与寄样记录逐一核对，列出哪些合作已有视频、哪些还需确认。运营可以直接跟进需要确认的合作，省去逐个翻看账号的时间。','采集合作视频','匹配达人与寄样记录','整理待跟进名单'],
+ ['财务','对账与差异清单','恩零按账期核对订单、退款和实际回款，列出金额不符或缺少记录的款项。财务人员可以直接从差异清单开始查账。','汇集账单和订单','核对退款与回款','列出差异明细'],
+ ['人力资源','考勤汇总','恩零按照班次核对打卡、请假和排班记录，汇总缺卡和异常工时。人事同事月底只需重点确认有疑问的记录。','汇总考勤记录','核对排班与请假','列出异常工时'],
+ ['供应链','库存预警','恩零汇总各仓库存和在途数量，按安全库存标准标出缺货风险。采购人员可以优先安排紧缺商品的补货。','汇总各仓库存','核算可用数量','生成补货建议'],
+ ['客户管理','销售线索整理','恩零汇总不同渠道的客户线索，标记疑似重复的联系人。销售确认后即可更新客户资料，减少重复录入和多次打扰同一位客户。','汇集授权渠道的线索','标记疑似重复记录','整理待确认名单'],
+ ['行政办公','跨部门周报','恩零按统一口径汇总各部门的数据，标出漏填项并生成周报。负责人可以把例会时间用来讨论变化原因和下一步行动。','收集各部门材料','核对缺失字段','生成汇总报表'],
+ ['AI 文档','文档信息提取','恩零用 AI 从合同、发票等材料中提取日期、金额和编号，整理成可复核的清单。员工核对关键字段后即可入库，减少逐页抄录。','读取授权文档','提取指定信息','生成待复核清单']
+]
+const decisions=['客服跟进争议订单','运营复核异常商品','跟进未确认的合作','财务核查差异原因','人事确认异常工时','采购决定补货量','销售确认重复线索','主管分析本周变化','经办人核对重要字段']
+let currentCase=0,stepTimer
+function play(){
+ clearTimeout(stepTimer)
+ const rows=[...get('steps').children]
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ get('handOff').textContent='正在处理…'
+ rows.forEach(row=>row.dataset.state='等待')
+ function advance(n){
+  if(n)rows[n-1].dataset.state='完成'
+  if(n===rows.length){
+   get('handOff').textContent='待人工处理 · '+decisions[currentCase]
+   return
+  }
+  rows[n].dataset.state='处理中'
+  if(reduced)advance(n+1)
+  else stepTimer=setTimeout(()=>advance(n+1),720)
+ }
+ advance(0)
+}
+get('play').onclick=play
+function choose(i){
+ currentCase=i
+ const [,name,text,...steps]=cases[i]
+ get('industries').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ get('caseName').textContent=name
+ get('caseText').textContent=text
+ get('steps').replaceChildren(...steps.map(t=>{
+  const li=document.createElement('li');li.textContent=t;return li
+ }))
+ play()
+}
+cases.forEach(([name],i)=>{
+ const b=document.createElement('button')
+ b.textContent=name;b.onclick=()=>choose(i);get('industries').append(b)
+})
+choose(0)
+</script><section class="closing"><h2>带一个实际问题来，看看能省下哪一步。</h2><a class="btn primary" href="/#contact">预约业务演示 ↗</a></section>

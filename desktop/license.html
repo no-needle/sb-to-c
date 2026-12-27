@@ -15,35 +15,43 @@ body.ydLock #ydDialog::backdrop{background:transparent}
 </style>
 <dialog id="ydDialog"><h2>影刀迁移助手</h2><small>设备编号　<span id="ydDevice"></span></small>
 <p id="ydInfo">正在验证授权…</p>
-<form id="ydForm"><input id="ydCode" required type="password" placeholder="输入试用码或管理员发放的授权码" autocomplete="off" maxlength="80"><button id="ydGo">激活授权</button></form>
+<form id="ydForm"><input id="ydName" required autocomplete="username" placeholder="官网账号"><input id="ydPass" required type="password" autocomplete="current-password" placeholder="官网密码"><button id="ydGo">登录</button></form>
+<input id="ydLink" readonly aria-label="官网链接"><button id="ydShare">复制注册链接</button>
 <button id="ydRefresh">重新验证</button><button id="ydExit">返回工作台</button><small id="ydMsg"></small></dialog>
 <script>
 (()=>{
 const el=id=>document.getElementById(id), dlg=el('ydDialog'), badge=el('licStatus')
 const date=n=>new Date(n*1000).toLocaleString('zh-CN',{hour12:false})
 if(!badge){document.body.className='ydLock';dlg.oncancel=e=>e.preventDefault();el('ydExit').style.display='none';dlg.showModal()}
-else{badge.onclick=()=>{dlg.showModal();check()};el('ydExit').onclick=()=>dlg.close()}
+else{badge.onclick=()=>{dlg.showModal();check(true)};el('ydExit').onclick=()=>dlg.close()}
 let busy=false
-async function check(force=false,code=''){
+async function check(force=false,account=null){
  if(busy)return
  busy=true
  el('ydGo').disabled=el('ydRefresh').disabled=true
  try{
- const r=await fetch('/license',{method:'POST',headers:{'X-Session':'__TOKEN__'},body:JSON.stringify({force,code})})
- const {ok,message,device,info:i}=await r.json()
- if(ok&&(!badge||code)||!ok&&badge){location.reload();return}
+ const r=await fetch('/license',{method:'POST',headers:{'X-Session':'__TOKEN__'},body:JSON.stringify({force,...account})})
+ const {ok,message,device,site,info:i}=await r.json()
+ if(ok&&(!badge||account)||!ok&&badge){location.reload();return}
  el('ydDevice').textContent=device
+ el('ydLink').value=site+'/register'+(i.invite?'?invite='+i.invite:'')
+ el('ydShare').textContent=i.invite?'复制邀请链接 · 邀请企业或个人注册可获奖励':'复制官网注册链接'
  el('ydMsg').textContent=message==='授权正常'?'':message
  if(ok){
- const remain=i.expiry?'剩余 '+Math.ceil((i.expiry-i.now)/86400)+' 天':'永久授权'
- badge.textContent='已授权 · '+remain
- el('ydInfo').textContent=[i.hint+'…　'+remain,'激活时间　'+date(i.first),'有效期至　'+(i.expiry?date(i.expiry):'永久'),'绑定设备　'+i.used+' / '+i.seats].join('\n')
- el('ydGo').textContent='更换密钥'
- }else el('ydInfo').textContent='激活后即可使用应用迁移、服务器迁移与迁移记录。请联网验证本机授权。'
+ const remain=i.remaining!=null?'剩余 '+i.remaining+' 次':'有效期至 '+date(i.expiry)
+ badge.textContent=i.name+' · '+remain
+ el('ydInfo').textContent=i.name+' · '+remain+'。每次发送请求扣 1 次，不限应用个数。'
+ el('ydForm').hidden=true
+ }else el('ydInfo').textContent='请先在官网注册，企业赠 10 次，个人赠 1 次。'
  }catch{el('ydMsg').textContent='本地服务连接失败'}
  finally{busy=false;el('ydGo').disabled=el('ydRefresh').disabled=false}
 }
-el('ydForm').onsubmit=e=>{e.preventDefault();check(true,el('ydCode').value.trim());el('ydCode').value=''}
+el('ydForm').onsubmit=e=>{e.preventDefault();check(true,{name:el('ydName').value.trim(),password:el('ydPass').value});el('ydPass').value=''}
+el('ydShare').onclick=async()=>{
+ try{await navigator.clipboard.writeText(el('ydLink').value);el('ydMsg').textContent='链接已复制'}
+ catch{el('ydLink').select();el('ydMsg').textContent='请手动复制链接'}
+}
+window.addEventListener('migration-finished',()=>check(true))
 el('ydRefresh').onclick=()=>check(true)
 check();setInterval(()=>check(),30000)
 })()

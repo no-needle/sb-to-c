@@ -28,6 +28,8 @@ args=[]
 for name in [
     "sb_migrate/web.html",
     "desktop/license.html",
+    "tools/sigfix/sigfix.dll",
+    "tools/sigfix/sigfix.runtimeconfig.json",
 ]:
     args += [
         "--add-data",

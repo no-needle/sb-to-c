@@ -1,84 +1,171 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>影刀迁移助手 · Windows 版下载</title>
-<style>
-*{box-sizing:border-box}body{margin:0;color:#132749;font:15px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif}button,a,input{font:inherit}button,a{cursor:pointer;color:inherit;text-decoration:none}button{padding:0;border:none;background:none}svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-.wrap{width:min(1140px,90%);margin:auto}nav,.brand,.actions,.btn,.line,.cap,.tile,footer{display:flex;align-items:center;gap:12px}header{border-bottom:1px solid #e5edfa}nav{height:78px;gap:34px;font-size:14px}.brand{font-weight:bold;font-size:20px;margin-right:auto;letter-spacing:-.5px}.brand svg{width:36px;height:36px;stroke:none}nav a:hover,button:hover{color:#2762f7}.btn{justify-content:center;color:#2059eb;background:white;border:1px solid #bdd0ff;padding:13px 24px;border-radius:10px;font-weight:600;transition:.2s}.btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px #2059eb1a}.primary,.primary:hover{color:white;background:#225df5;border-color:#225df5;box-shadow:0 6px 16px #2157ed24}.primary:hover{background:#174bd7}nav .btn{padding:8px 19px;border-radius:8px}
-.hero{overflow:hidden;background:radial-gradient(ellipse 51% 90% at 82% 56%,#d9e5ff,transparent),linear-gradient(116deg,#f6faff,#eff5ff 68%,#f3f6ff);border-bottom:1px solid #e6effe}
-.grid{display:grid;grid-template-columns:46% 54%;align-items:center;padding:92px 0 100px}.tag,.done{display:inline-flex;align-items:center;gap:8px;color:#245ee9;border-radius:40px;background:#e5eeff;padding:5px 13px;font-size:13px;font-weight:550}.tag svg{width:16px;height:16px}
-h1{font-size:clamp(38px,4.25vw,61px);line-height:1.24;margin:22px 0 18px;letter-spacing:-1.7px}em{font-style:normal;color:#2360fa}p{color:#596d8f;margin:10px 0}.intro{font-size:17px;max-width:420px;line-height:1.92;margin-bottom:32px}.actions{gap:14px}.actions .btn{font-size:16px}small{font-size:13px;color:#7285a4}.fine{display:block;margin-top:17px}.skill-row{margin-top:14px}.skill-link{display:inline-flex;align-items:center;gap:7px;color:#245ee9;font-size:14px;font-weight:600;padding:8px 13px;border:1px solid #bdd0ff;border-radius:9px;background:#ffffffb8;transition:.2s}.skill-link:hover{background:#fff;border-color:#7fa4ff;box-shadow:0 4px 12px #2059eb14;transform:translateY(-1px)}.skill-link svg{width:17px;height:17px}
-.art{position:relative;padding:22px 10px 24px 38px;isolation:isolate}.art:before{content:"";position:absolute;inset:-55px -15% -45px -4%;z-index:-2;background-image:radial-gradient(#93b4ff 1px,transparent 1.3px);background-size:20px 20px;mask-image:radial-gradient(ellipse,#000 35%,transparent 75%)}
-.window{border-radius:20px;background:#fff;box-shadow:0 28px 60px #325bbe22,0 2px 10px #809ee51f;border:1px solid #f6fbff;overflow:hidden;transform:perspective(1200px) rotateY(-6deg) rotateX(3deg);padding-bottom:24px}
-.cap{background:#f7faff;height:46px;border-bottom:1px solid #ecf1fa;padding:0 19px;gap:6px;font-size:12px;color:#7490ba}.cap i{width:8px;height:8px;border-radius:50%;background:#d1def5}.cap i:first-child{background:#5180ff}.cap span{margin:auto;padding-right:36px}
-.inner{padding:22px 27px 0}.flow{display:grid;grid-template-columns:1fr 20% 1fr;align-items:center;text-align:center;padding:21px 0 23px;font-size:14px}.cube,.tile{display:flex;align-items:center;justify-content:center;color:#2360fa;background:#eaf2ff;border-radius:16px;width:62px;height:62px;margin:0 auto 10px}.cube svg{width:34px;height:34px}.purple{color:#8051df;background:#f2ecff}.aqua{color:#009d8d;background:#e3faf6}.arrow{height:1px;border-top:2px dashed #a8bffc;display:grid;place-items:center;margin-bottom:32px}.arrow svg{margin-top:-18px;background:#2863fc;color:white;border-radius:50%;width:34px;height:34px;padding:6px;box-shadow:0 5px 14px #1756ee38}
-.line{font-size:13px;border-top:1px solid #edf2fa;padding:13px 0 0;margin-top:13px}.line svg{background:#eef3ff;color:#346afa;width:31px;height:31px;border-radius:8px;padding:6px}.line span{margin-left:auto;color:#0ba080;font-size:12px}.done{position:absolute;right:-12px;bottom:-18px;background:white;box-shadow:0 12px 30px #19419c24;padding:15px 22px;border-radius:14px;gap:13px;color:#182c4b;font-size:15px}.done svg{stroke:#fff;background:#12b496;padding:7px;width:33px;height:33px;border-radius:50%}
-section.wrap{padding:60px 0 72px}h2{font-size:30px;letter-spacing:-.7px;text-align:center;margin:0 0 34px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}article{padding:27px;border:1px solid #e1e9f7;border-radius:16px}.tile{margin:0;width:46px;height:46px;border-radius:12px}.tile svg{width:25px;height:25px}h3{font-size:19px;margin:15px 0 5px}article p{font-size:14px;margin:5px 0}.guide{background:#f6f9ff;border-radius:16px;padding:26px 32px;margin-top:26px}.guide b{font-size:18px}.guide p{margin-bottom:0}footer{border-top:1px solid #eaf0f9;justify-content:space-between;padding:23px 0;color:#7084a2;font-size:13px}
-[hidden]{display:none!important}dialog{width:min(425px,92vw);border:none;border-radius:18px;color:inherit;padding:30px;box-shadow:0 30px 80px #13274930}dialog::backdrop{background:#10234470;backdrop-filter:blur(4px)}dialog h2{text-align:left;font-size:24px;margin-bottom:5px}dialog p{font-size:14px}label{display:block;font-size:14px;margin:18px 0}input{margin-top:6px;border-radius:9px;border:1px solid #cedbf2;padding:11px;width:100%;color:#1b345c}input:focus{outline:2px solid #90b1ff}dialog .btn{width:100%;margin:18px 0 10px}#close{position:absolute;right:20px;top:15px;color:#7182a0;font-size:24px}#switch{color:#235ced;width:100%;font-size:14px;padding:6px}#err{color:#bf3838}#code{font:15px/1.6 Consolas,monospace;background:#f2f6ff;color:#164bc0}button:disabled{opacity:.6}
-@media(max-width:1020px){.grid{padding:65px 0 75px}.intro{font-size:15px;padding-right:10px}.actions .btn{font-size:14px;padding:12px 15px}.inner{padding:17px 20px 0}.art{padding-left:14px}nav{gap:20px}.features{gap:14px}article{padding:20px}}
-@media(max-width:800px){.grid{display:block;padding:48px 0 62px}.intro{margin:0 auto 26px;padding:0}.copy{text-align:center}.actions{justify-content:center}.art{max-width:520px;margin:36px auto 0;padding:5px 0 20px}.window{transform:none}.done{right:8px;bottom:-14px}.features{grid-template-columns:1fr}nav a{display:none}nav{gap:13px;height:66px}.brand{font-size:16px;gap:6px}.brand svg{width:29px}nav .btn{padding:7px 10px}section.wrap{padding:42px 0}h2{font-size:24px;margin-bottom:20px}.guide{padding:20px}footer{flex-wrap:wrap}.flow{font-size:13px}.actions{gap:9px}.actions .btn{padding:12px}.line{gap:7px}.line span{font-size:11px}.fine{font-size:12px}}
-@media(max-width:410px){nav .btn{display:none}h1{font-size:35px}.inner{padding:15px 14px 0}.line{font-size:12px}}
-</style></head><body>
-<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
-<symbol id="building" viewBox="0 0 24 24"><path d="M2 21h20M4 21V4a1 1 0 0 1 1-1h9v18m0-13h6v13M8 7h2M8 11h2M8 15h2M9 21v-2"/></symbol>
-<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8m2 3q4 1 4 6"/></symbol>
-<symbol id="flow" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6h7v8M6 10v8h8"/></symbol>
-<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2L3 6v6q0 6 9 10 9-4 9-10V6zM8 12l3 3 5-6"/></symbol>
-<symbol id="win" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M2 5l9-1.3V11H2zm11-1.6L22 2v9h-9zM2 13h9v7.3L2 19zm11 0h9v9l-9-1.4z"/></symbol>
-</defs></svg>
-<header><nav class="wrap"><div class="brand"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#2564fa"/><path fill="white" d="M6 10H20L17 6H22L30 14H11ZM30 26H16L19 30H14L6 22H25Z"/><path fill="#a1d9ff" d="M7 16H29L25 20H11Z"/></svg>影刀迁移助手</div><a href="#features">产品功能</a><a href="#start">使用指南</a><a href="/yingdao-to-python.zip" download>Python Skill</a><button id="login">查看授权码</button><button class="btn primary" id="signup">免费试用</button></nav></header>
-<main><div class="hero"><div class="grid wrap"><div class="copy"><div class="tag"><svg><use href="#win"/></svg>Windows 桌面版</div>
-<h1>企业应用迁移到<br><em>多个个人账号</em></h1><p class="intro">在电脑上选择影刀应用，一次勾选多个接收人。助手逐个创建个人副本，保留原有企业应用。</p>
-<div class="actions"><a class="primary btn" href="/download" download><svg><use href="#win"/></svg>下载 Windows 版</a><button class="btn" id="try">免费试用 7 天</button></div>
-<div class="skill-row"><a class="skill-link" href="/yingdao-to-python.zip" download title="解压到 ~/.codex/skills 后使用"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg>下载影刀转 Python Skill（ZIP）</a></div>
-<small class="fine">Windows 10 / 11 · 64 位　｜　首次注册即送 7 天授权</small></div>
-<div class="art" aria-label="迁移流程示意图"><div class="window"><div class="cap"><i></i><i></i><i></i><span>影刀迁移助手　/　迁移示例</span></div><div class="inner"><b>应用迁移</b>
-<div class="flow"><div><div class="cube"><svg><use href="#building"/></svg></div>企业账号</div><div class="arrow"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div><div><div class="cube purple"><svg><use href="#users"/></svg></div>个人账号 × 3</div></div>
-<div class="line"><svg><use href="#flow"/></svg>订单数据自动汇总<span>✓　3 / 3 已完成</span></div><div class="line"><svg><use href="#flow"/></svg>商品库存同步<span>✓　3 / 3 已完成</span></div>
-</div></div><div class="done"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" stroke-width="3"/></svg>个人副本已创建</div></div>
-</div></div>
-<section class="wrap" id="features"><h2>从应用检查到迁移回查</h2><div class="features">
-<article><div class="tile"><svg><use href="#flow"/></svg></div><h3>提前检查应用依赖</h3><p>在本机查看流程、扩展和元素库，提交前核对缺失项和权限提示。</p></article>
-<article><div class="tile purple"><svg><use href="#users"/></svg></div><h3>一次选择多个接收人</h3><p>管理员在中枢端授权接收人并保管密码，客户端按授权多选账号，分别查看每个账号的迁移结果。</p></article>
-<article><div class="tile aqua"><svg><use href="#shield"/></svg></div><h3>中枢端完成迁移</h3><p>客户端只扫描并上传归档；源应用校验、签名、上传和创建由 Windows 中枢完成。</p></article></div>
-<div class="guide" id="start"><b>如何开始使用？</b><p>注册本站账号领取授权码，下载并打开 EXE，粘贴授权码联网激活。请使用已获授权的应用和接收人，部分应用需安装兼容的影刀运行时。</p></div></section></main>
-<footer class="wrap"><span>影刀迁移助手 · Windows 客户端</span><a href="#start">使用指南 ↑</a></footer>
-<dialog id="modal"><button id="close" aria-label="关闭">×</button><h2 id="title"></h2><p id="hint"></p>
-<form id="form"><label>本站账号<input id="name" required minlength="4" maxlength="32" pattern="[a-zA-Z0-9_]{4,32}" autocomplete="username" placeholder="4–32 位字母、数字或下划线"></label>
-<label>本站密码<input id="pass" required minlength="10" maxlength="128" type="password" placeholder="至少 10 位，请勿使用影刀密码"></label>
-<button class="primary btn" id="send"></button><button type="button" id="switch"></button></form>
-<div id="result" hidden><input readonly id="code" aria-label="授权码"><button class="btn primary" id="copy">复制授权码</button><a class="btn" href="/download" download>下载 Windows 版</a></div><p id="err" role="alert"></p></dialog>
+<div class="landing"><section class="split">
+<div class="intro"><small>企业 AI 智能体与自动化</small>
+<h1>让 AI 承担重复<br><em>让人专注创造</em></h1>
+<p>从深夜的换货咨询到第二天的经营报表，恩零将 AI 接入您已有的系统，查信息、办业务，把需要判断的事交给团队。</p>
+<div class="actions"><a class="btn primary" href="#contact" data-kind="需求评估">免费评估我的业务 ↗</a><button class="btn" id="run">▷　播放演示</button></div>
+<div class="assurances"><span>私有化部署</span><span>无需自建技术团队</span><span>验证后付费</span></div></div>
+<div class="stage">
+<div class="window">
+<div class="bar"><span class="mark">N⁰</span><b>售后工作台</b><span>模拟演示</span><i></i><i></i><i></i></div>
+<div class="workspace"><div class="conversation">
+<div class="speaker">顾客　23:16</div>
+<div class="question">外套买小了，能换大一码吗？</div>
+<div class="purchase"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#e5ecf9"/><path d="M24 10L12 16 4 45 14 48 20 31 18 54H46L44 31 50 48 60 45 52 16 40 10Z" fill="#223654"/><path d="M24 10L32 24 40 10M32 24V54M20 40L27 36M44 40L37 36" stroke="#abbcdc" fill="none"/><path d="M24 10H40L32 23Z" fill="#13223a"/></svg><div><b>轻量通勤外套</b><br>深蓝色　M 码</div></div>
+<div class="speaker ai">恩零 AI　23:16</div>
+<div class="answer" id="reply">这笔订单还在换货期内。深蓝色 L 码现在有货，您可以在订单里选择「申请换货」。</div>
+</div>
+<div class="trace"><b>任务进度</b><ol id="timeline"><li>识别换货诉求</li><li>核对订单状态</li><li>查询 L 码库存</li><li>匹配售后规则</li></ol></div></div>
+</div>
+<div class="receipt"><span id="check">✓</span><div><b id="feedback">换货指引已发送</b><br><span id="handoff">例外情况由人工确认</span></div></div>
+</div></section></div>
+<section class="pain" id="value"><small>企业经营</small><h2>订单多了，哪些工作不必跟着翻倍？</h2>
+<div class="triptych">
+<article><svg viewBox="0 0 40 40"><path d="M4 5H36V27H19L9 35V27H4ZM11 13H29M11 20H23"/></svg><h3>高峰期，顾客不用排队等一句回复</h3><p>AI 全天接待常见咨询，核对库存和订单。复杂投诉转给人工时，客服已经拿到问题摘要和处理记录。</p></article>
+<article><svg viewBox="0 0 40 40"><path d="M4 6H27V17H4ZM13 24H36V35H13ZM33 6V16M28 11H38M4 25V34H8"/></svg><h3>开了新店，运营少做一轮复制粘贴</h3><p>同一份商品资料按不同渠道的要求整理和分发。运营集中复核价格、规格和异常项，把精力留给选品。</p></article>
+<article><svg viewBox="0 0 40 40"><path d="M4 4V35H37M11 27V20M21 27V14M31 27V7M10 13L20 7 26 8"/></svg><h3>晨会开始前，就知道哪里值得追问</h3><p>AI 把退款记录与顾客留言放在一起分析，列出高频问题和对应商品。团队可以带着线索讨论改进方案。</p></article>
+</div></section>
+<div class="tint"><section id="commerce"><small>电商 AI 工作台　/　模拟数据</small><h2>从一次咨询，看见一批订单的问题</h2>
+<div class="split retail"><div id="sceneButtons">
+<button aria-pressed="false">01　售前导购<strong>顾客拿不准尺码，怎么推荐？</strong></button>
+<button aria-pressed="false">02　售后服务<strong>夜里收到换货申请，怎么跟进？</strong></button>
+<button aria-pressed="true">03　经营分析<strong>换货多了，先查哪款商品？</strong></button>
+<a href="/solutions">浏览九个业务场景 ↗</a></div>
+<div class="analysis" aria-live="polite"><div class="line"><b id="sceneName"></b><span>示例店铺</span></div>
+<div id="exampleBody"><p id="ask"></p>
+<div id="graph">
+<div class="line"><b>尺码偏小相关退货</b><small>每周笔数</small></div>
+<div class="bars"><div style="--h:22%">4</div><div style="--h:38%">7</div><div style="--h:33%">6</div><div style="--h:100%">18</div></div>
+<div class="axis"><span>三周前</span><span>两周前</span><span>上周</span><span>本周</span></div></div>
+<small id="evidence"></small><p id="answer"></p><div id="action"></div></div></div>
+</div></section></div>
+<section id="cases"><small>企业级智能自动化与任务调度平台</small>
+<h2>AI 负责理解，自动化负责执行</h2>
+<p>优先调用接口连接不同系统。AI 可以读懂文字和提取信息，每一步操作仍受企业设定的业务规则和权限约束。</p>
+<div class="pipeline reveal">
+<div><small>01　接入</small><h3>读取业务资料</h3>数据库、文件、客户消息</div>
+<div><small>02　理解</small><h3>识别需求</h3>提取信息、核对规则</div>
+<div><small>03　执行</small><h3>调度应用</h3>查询、更新、生成报表</div>
+<div><small>04　反馈</small><h3>交付结果</h3>回写记录、提醒人工复核</div>
+</div><a class="more" href="/product">了解产品能力 ↗</a></section>
+<div class="night"><section id="solution" class="split"><div>
+<small>私有化部署与专业交付</small><h2>系统在您手里<br>技术工作交给我们</h2>
+<p>本地化部署让您决定数据放在哪里、谁能访问、哪些字段可以发给外部服务。我们把企业的操作规范写进流程，按约定负责后续适配与维护。</p>
+<p>从 AI 辅助开发到业务验收，您只需安排熟悉流程的同事参与验证，无需另外招聘开发人员。</p>
+<a href="/service">查看交付和验收方式 ↗</a></div>
+<div class="infra reveal"><div class="boundary">企业自有环境 · 部署示意</div>
+<svg viewBox="0 0 480 260" role="img" aria-label="企业调度中心连接三台内部执行设备">
+<defs>
+<linearGradient id="lid" x2="1" y2="1"><stop stop-color="#a4c4ff"/><stop offset=".5" stop-color="#497eff"/><stop offset="1" stop-color="#1242cc"/></linearGradient>
+<g id="node"><path fill="#123175" stroke="#699cff" d="M-53 0L0 -26 53 0V24L0 50 -53 24Z"/><path fill="url(#lid)" stroke="#a5caff" d="M-53 0L0 -26 53 0 0 26Z"/><path d="M0 26V50M-52 12L0 38 52 12" stroke="#739cff" fill="none"/><circle cx="36" cy="16" r="2" fill="#74ffdb"/></g>
+<path id="net" d="M240 97V170M240 125H76V170M240 125H404V170"/>
+</defs>
+<g fill="none"><use href="#net" stroke="#5277cc" stroke-width="2"/><use class="signal" href="#net" stroke="#a6eaff" stroke-width="4"/></g>
+<use href="#node" transform="translate(240 40) scale(1.5)"/>
+<text x="240" y="49" font-size="28" font-weight="bold">N⁰</text>
+<use href="#node" x="76" y="173"/><use href="#node" x="240" y="173"/><use href="#node" x="404" y="173"/>
+<text x="76" y="252">业务应用</text><text x="240" y="252">执行设备</text><text x="404" y="252">数据与日志</text>
+</svg></div></section></div>
+<section class="split" id="estimate"><div><small>企业效益测算</small><h2>每月能释放多少工时？</h2>
+<p>选择一项重复工作，按整个团队的日均处理量计算。</p>
+<label>每日处理次数<input id="count" type="number" min="0" max="10000000" value="200"></label>
+<label>每次人工耗时（分钟）<input type="number" min="0" max="1440" step="any" value="3"></label>
+<label>每月工作天数<input type="number" min="1" max="31" value="22"></label>
+<label>人均月综合成本（元）<input type="number" min="0" max="10000000" value="8000"></label>
+<label>预计净省工时比例（%）<input type="number" min="0" max="100" step="any" value="80"></label></div>
+<div class="result"><small>按当前输入估算</small><output id="hours"></output><div id="meter"><i></i></div><p id="ratio"></p>
+<p>净省比例应扣除人工复核和异常处理。按每天 8 小时折算人力，等效成本不代表现金节省，未扣除开发、部署和维护费用。</p>
+<a href="#contact" data-kind="需求评估" class="btn primary">评估实际可行性</a></div></section>
+<div class="tint"><section class="split" id="contact"><div><small>预约一对一沟通</small><h2>您最想省掉哪一步？</h2><p>是大促期间顾客排队等回复，还是每周花半天整理差评？告诉我们您最想解决的问题。</p><p>我们会和您一起确认哪些步骤可以自动完成，哪些仍需人工判断，以及怎样衡量试跑效果。</p></div>
+<form id="contactForm"><label>咨询类型<select name="kind"><option>预约演示</option><option>需求评估</option></select></label>
+<label>手机号或邮箱<input required name="contact" minlength="5" maxlength="120" placeholder="用于回复本次咨询"></label>
+<label>业务需求<textarea name="need" required minlength="4" maxlength="800" rows="3" placeholder="例如，晚上换货咨询多，希望 AI 能查库存、说明换货步骤，特殊情况留给客服。"></textarea></label>
+<p>请勿填写密码、客户资料或其他敏感业务数据。</p>
+<label><input type="checkbox" required name="consent"> 我同意将以上信息保存在本站服务端，仅供管理员跟进本次咨询。</label>
+<button class="btn primary">提交咨询</button><p id="response" role="status"></p></form></section></div>
+
 <script>
-const $=id=>document.getElementById(id),dlg=$('modal')
-let signup=true,seq=0
-function openForm(first){
-signup=first
-$('title').textContent=first?'注册领取 7 天试用':'查看我的授权码'
-$('hint').textContent=first?'注册成功即开始计时，每个账号和设备限试用一次。':'使用本站账号登录，查看授权码和有效期。'
-$('pass').autocomplete=first?'new-password':'current-password'
-$('send').textContent=first?'注册并领取授权码':'登录查看'
-$('switch').textContent=first?'已有账号？登录查看':'还没有账号？免费注册'
-$('err').textContent='';$('form').hidden=false;$('result').hidden=true
-if(!dlg.open)dlg.showModal()
+const get=id=>document.getElementById(id)
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
+const timeline=[...get('timeline').children]
+let clock
+function simulate(){
+ clearTimeout(clock)
+ const lines=['正在识别顾客需求','正在核对订单','正在查询库存','正在核对售后政策','换货指引已发送']
+ let step=reducedMotion.matches?4:0
+ function tick(){
+  timeline.forEach((row,i)=>row.className=i<step?'done':i===step?'working':'')
+  get('reply').classList.toggle('waiting',step<4)
+  get('feedback').textContent=lines[step]
+  get('handoff').textContent=step<4?'模拟执行 · '+(step+1)+' / 4':'例外情况由人工确认'
+  get('check').textContent=step<4?'…':'✓'
+  get('run').textContent=step<4?'暂停演示':'▷　重新演示'
+  if(step<4){step++;clock=setTimeout(tick,870)}
+  else clock=null
+ }
+ tick()
+ get('run').onclick=()=>{
+  if(clock){clearTimeout(clock);clock=null;get('run').textContent='继续演示'}
+  else if(step===4&&get('run').textContent!=='继续演示')simulate()
+  else tick()
+ }
 }
-$('signup').onclick=$('try').onclick=()=>openForm(true)
-$('login').onclick=()=>openForm(false)
-$('switch').onclick=()=>openForm(!signup)
-$('close').onclick=()=>dlg.close()
-dlg.onclose=()=>{seq++;$('form').reset();$('code').value='';$('copy').textContent='复制授权码'}
-$('form').onsubmit=async e=>{
-e.preventDefault()
-const n=++seq
-$('send').disabled=$('switch').disabled=true
-try{
- const r=await fetch('/trial/'+(signup?'register':'login'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('name').value.trim(),password:$('pass').value})})
- const d=await r.json()
- if(n!==seq)return
- if(!r.ok)throw Error(d.detail||'请求失败')
- $('form').reset();$('form').hidden=true;$('result').hidden=false
- $('title').textContent=signup?'7 天授权码已发放':'我的授权码'
- $('hint').textContent=d.name+' · '+(!d.active?'已禁用':!d.expiry?'永久授权':(d.expiry<=d.now?'已到期 · ':'有效期至 ')+new Date(d.expiry*1000).toLocaleString('zh-CN',{hour12:false}))
- $('code').value=d.code;$('err').textContent=''
-}catch(err){if(n===seq)$('err').textContent=err.message}
-finally{$('send').disabled=$('switch').disabled=false}
+simulate()
+const shopScenes=[
+ ['AI 导购','“我平时穿 M，里面还想套件卫衣，选多大？”','查询依据 · 款式尺码表、实时可售库存','这款是修身版。您如果想叠穿，可以先参考 L 码，胸围比 M 码多 4 厘米。您平时穿得舒服的外套胸围是多少？我帮您对照一下。','先问清穿着偏好，再推荐有货的规格，减少买错尺码的顾虑。'],
+ ['24 小时售后助手','“刚收到的外套小了，吊牌还在，能换大一号吗？”','查询依据 · 已核实的订单、换货政策、目标尺码库存','这笔订单还在换货期内，黑色 L 码目前有货。如果商品符合换货条件，您可以在订单的售后入口选择换货，再选黑色 L 码。','有例外时，AI 整理订单信息、顾客诉求和已沟通内容，交给当班客服。'],
+ ['AI 经营简报','“这周退货多，是质量问题还是尺码问题？”','分析依据 · 同款两周订单、退货记录、买家留言','本周轻量通勤外套有 30 笔退货，其中 18 笔提到尺码偏小，上周是 6 笔。留言里反复出现“肩膀紧”和“套不下卫衣”。建议先核对尺码表和试穿说明。','运营核查实物尺寸后决定是否修改详情页，下一周再对比同款退货率。']
+]
+const shopButtons=document.querySelectorAll('#sceneButtons button')
+function selectShop(i){
+ get("graph").hidden=i!==2
+ shopButtons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ ;['sceneName','ask','evidence','answer','action'].forEach((id,j)=>get(id).textContent=shopScenes[i][j])
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  get('exampleBody').animate([{opacity:.25,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:360})
+ }
 }
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').value);$('copy').textContent='已复制，请在 EXE 中激活'}catch{$('code').select();$('copy').textContent='已选中，请手动复制'}}
-</script></body></html>
+shopButtons.forEach((b,i)=>b.onclick=()=>selectShop(i))
+selectShop(2)
+function estimate(){
+ const fields=[...get('estimate').querySelectorAll('input')]
+ if(fields.some(f=>!f.value||!f.validity.valid)){
+  get('meter').hidden=true;get('ratio').textContent=''
+  get('hours').textContent='请检查输入范围，比例为 0 至 100，天数为 1 至 31'
+  return
+ }
+ const [count,minutes,days,cost,percent]=fields.map(f=>f.valueAsNumber)
+ get('meter').hidden=false
+ get('meter').style.setProperty('--gain',percent+'%')
+ get('ratio').textContent='预计减少 '+percent+'% 的人工处理时间'
+ const saved=count*minutes*days*percent/6000
+ const staff=saved/(8*days)
+ const fmt=n=>n.toLocaleString('zh-CN',{maximumFractionDigits:2})
+ get('hours').innerText=['每月释放 '+fmt(saved)+' 小时','每年释放 '+fmt(saved*12)+' 小时','相当于 '+fmt(staff)+' 人的工时','年度等效成本 '+fmt(staff*cost*12)+' 元'].join('\n')
+}
+get('estimate').oninput=estimate
+estimate()
+const form=get('contactForm')
+document.querySelectorAll('a[href="#contact"]').forEach(a=>a.onclick=()=>{
+ form.elements.kind.value=a.dataset.kind||'预约演示'
+ get('response').textContent=''
+})
+form.onsubmit=async e=>{
+ e.preventDefault()
+ const button=form.querySelector('button'),msg=get('response')
+ button.disabled=true
+ msg.textContent='提交中…'
+ try{
+  const data=Object.fromEntries(new FormData(form))
+  data.consent=form.elements.consent.checked
+  const response=await fetch('/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+  const body=await response.json()
+  if(!response.ok||!body.ok)throw Error(body.detail||'提交失败，请稍后再试')
+  form.reset()
+  msg.setAttribute('role','status')
+  msg.textContent='咨询已提交，管理员可通过你留下的联系方式回复。'
+ }catch(error){
+  msg.setAttribute('role','alert')
+  msg.textContent=error instanceof TypeError||error instanceof SyntaxError?'服务暂不可用，请稍后再试':error.message
+ }finally{button.disabled=false}
+}
+</script>
